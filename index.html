@@ -266,6 +266,10 @@
      flotan por encima de todo, con position:fixed (ya no dependen del tamaño
      de .mapwrap, que queda colapsado al sacarse el mapa de ahí). */
   .mapwrap.has-detail .navarrow{position:fixed;z-index:2600;}
+  @media(min-width:641px){
+    #detail.open:not(.fs) ~ .navarrow{position:fixed;z-index:2600;}
+    #detail.open:not(.fs) ~ .navarrow.prev{left:calc(min(380px,92vw) + 14px);}
+  }
   @media(max-width:640px){.navarrow{top:calc(max(46vh,340px)/2);width:44px;height:44px}.navarrow svg{width:19px;height:19px}.navarrow.prev{left:10px}.navarrow.next{right:10px}.mapwrap.has-detail .navarrow.prev{left:10px}}
   .map-restore-float{position:fixed;top:14px;left:calc(min(380px,92vw) + 14px);z-index:2600;}
   @media(max-width:640px){.map-restore-float{top:10px;left:10px;padding:9px 16px;font-size:12.5px;}}
@@ -1707,17 +1711,21 @@
   var fincaRegiaFiltro = false;
 
   var mapTouched = false;
+  var suppressAutoTouch = false; // true mientras el mapa se mueve solo (flyTo de open()), no por acción manual del usuario
   function markMapTouched(){
-    if(mapTouched) return;
+    if(mapTouched || suppressAutoTouch) return;
     mapTouched = true;
     var btn = $('fClear'); if(btn) btn.classList.add('lit');
     var btn2 = $('mapRestoreFloat'); if(btn2) btn2.classList.add('lit');
   }
-  function resetMapViewOnly(){
-    try{ map.setView(CENTER,12); }catch(err){}
+  function clearTouchedVisual(){
     mapTouched = false;
     var btn = $('fClear'); if(btn) btn.classList.remove('lit');
     var btn2 = $('mapRestoreFloat'); if(btn2) btn2.classList.remove('lit');
+  }
+  function resetMapViewOnly(){
+    try{ map.setView(CENTER,12); }catch(err){}
+    clearTouchedVisual();
   }
 
   function initMap(){
@@ -2084,7 +2092,7 @@
     layer.clearLayers(); markers = {}; byId = {};
     (shown||[]).forEach(function(p){
       var mk = L.marker([p.lat,p.lng],{icon:L.divIcon({html:pinHtmlFor(p),className:'',iconSize:[34,42],iconAnchor:[17,40],popupAnchor:[0,-36]}),title:p.titulo,alt:p.titulo}).addTo(layer);
-      mk.on('click',function(){ open(p.id); markMapTouched(); });
+      mk.on('click',function(){ open(p.id); });
       markers[p.id] = mk; byId[p.id] = p;
     });
   }
@@ -2119,6 +2127,7 @@
   var detailFs = false;
   function select(p){
     var m = markers[p.id]; if(!m) return;
+    clearTouchedVisual(); // al abrir/cambiar de ficha el mapa vuelve a verse "intacto" aunque se haya movido solo
     if(sel && sel!==p.id) unmark();
     var wasFs = detailFs;
     sel = p.id;
@@ -2202,7 +2211,7 @@
     list.forEach(function(p){
       var pinHtml = pinHtmlFor(p);
       var m = L.marker([p.lat,p.lng],{icon:L.divIcon({html:pinHtml,className:'',iconSize:[34,42],iconAnchor:[17,40],popupAnchor:[0,-36]}),title:p.titulo,alt:p.titulo}).addTo(layer);
-      m.on('click',function(){ open(p.id); markMapTouched(); });
+      m.on('click',function(){ open(p.id); });
       markers[p.id]=m; byId[p.id]=p; bounds.push([p.lat,p.lng]);
 
       var b = document.createElement('button'); b.type='button'; b.className='row'; b.dataset.id=p.id;
@@ -2218,7 +2227,9 @@
     if(!keepScroll) $('mapwrap').scrollIntoView({behavior:'smooth',block: isMob() ? 'start' : 'center'});
     var z = Math.max(map.getZoom(),15), target = m.getLatLng();
     if(!isMob()){ target = map.unproject(map.project(target,z).subtract([176,0]),z); } /* deja libre el hueco del panel izquierdo */
+    suppressAutoTouch = true;
     map.flyTo(target,z,{duration:.6});
+    map.once('moveend',function(){ suppressAutoTouch = false; });
     select(p);
   }
 
