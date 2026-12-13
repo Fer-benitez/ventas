@@ -271,7 +271,9 @@
     #detail.open:not(.fs) ~ .navarrow.prev{left:calc(min(380px,92vw) + 14px);}
   }
   @media(max-width:640px){.navarrow{top:calc(max(46vh,340px)/2);width:44px;height:44px}.navarrow svg{width:19px;height:19px}.navarrow.prev{left:10px}.navarrow.next{right:10px}.mapwrap.has-detail .navarrow.prev{left:10px}}
-  .map-restore-float{position:fixed;top:14px;left:calc(min(380px,92vw) + 14px);z-index:2600;}
+  .map-restore-float{position:fixed;top:14px;left:calc(min(380px,92vw) + 14px);z-index:2600;background:var(--black);border-color:rgba(255,255,255,.3);box-shadow:0 10px 26px -10px rgba(0,0,0,.6);}
+  .map-restore-float:hover{background:#242528;}
+  .map-restore-float.lit:hover{background:#ef4444;}
   @media(max-width:640px){.map-restore-float{top:10px;left:10px;padding:9px 16px;font-size:12.5px;}}
   .mapwrap{position:relative;margin-top:6px;}
   .mapwrap #map{margin-top:0;}
@@ -1712,6 +1714,7 @@
 
   var mapTouched = false;
   var suppressAutoTouch = false; // true mientras el mapa se mueve solo (flyTo de open()), no por acción manual del usuario
+  var suppressAutoTouchTimer = null;
   function markMapTouched(){
     if(mapTouched || suppressAutoTouch) return;
     mapTouched = true;
@@ -2228,8 +2231,9 @@
     var z = Math.max(map.getZoom(),15), target = m.getLatLng();
     if(!isMob()){ target = map.unproject(map.project(target,z).subtract([176,0]),z); } /* deja libre el hueco del panel izquierdo */
     suppressAutoTouch = true;
+    if(suppressAutoTouchTimer) clearTimeout(suppressAutoTouchTimer);
     map.flyTo(target,z,{duration:.6});
-    map.once('moveend',function(){ suppressAutoTouch = false; });
+    suppressAutoTouchTimer = setTimeout(function(){ suppressAutoTouch = false; }, 750);
     select(p);
   }
 
