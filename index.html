@@ -53,6 +53,50 @@
   .footer-brand .habiclic-logo .small{font-size:19px;}
   .footer-brand .rule{width:56px;height:2px;background:#E2231A;opacity:.55;}
   .footer-brand .signature{font-family:'Fredoka',sans-serif;font-weight:500;font-size:11px;letter-spacing:3px;color:var(--white);}
+  .foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start;}
+  .foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:18px;}
+  .fer{display:flex;align-items:center;gap:14px;}
+  .fer img{width:58px;height:58px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--red);}
+  .fer b{display:block;font:700 14.5px 'Montserrat',sans-serif;color:var(--white);}
+  .fer small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .btn.li{margin-top:8px;padding:8px 14px;font-size:12.5px;background:#0a66c2;border-color:#0a66c2;color:#fff;}
+  .btn.li svg{width:15px;height:15px;fill:#fff;}
+  @media(max-width:640px){.foot-right{align-items:flex-start;}}
+  /* ---- Valora tu propiedad (importado de HabiClic) ---- */
+  dialog#valDlg{margin:auto;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#1e2023,#17181a);color:var(--white);padding:0;width:min(600px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+  dialog#valDlg::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+  dialog#valDlg[open]{animation:dlgIn .35s var(--ease)}
+  #valForm{position:relative;padding:28px 24px 24px}
+  #valForm .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;z-index:2}
+  #valForm h2{font-size:24px;padding-right:32px}
+  #valForm .sub{color:var(--muted);font-size:14px;margin:8px 0 20px;line-height:1.5}
+  #valForm .chk{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;line-height:1.45;color:var(--muted);cursor:pointer}
+  #valForm .chk input{margin-top:2px;accent-color:var(--red);width:18px;height:18px;flex:none}
+  #valForm .chk a{color:var(--white);text-decoration:underline}
+  .chips.c4{grid-template-columns:repeat(4,1fr)}
+  .chips.c5{grid-template-columns:repeat(5,1fr)}
+  @media(max-width:520px){.chips.c4{grid-template-columns:1fr 1fr}.chips.c5{grid-template-columns:repeat(3,1fr)}}
+  .sfx-wrap{position:relative}
+  .sfx-wrap .sfx{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;font-size:13px;pointer-events:none}
+  .addr-hint{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .addr-hint .ic{width:14px;height:14px;color:#4ade80}
+  .visit-note{display:flex;gap:10px;align-items:flex-start;margin:-6px 0 18px;padding:12px 14px;border-radius:12px;background:rgba(31,157,85,.1);border:1px solid rgba(74,222,128,.35);font-size:13px;line-height:1.5;color:#c9f5d9}
+  .visit-note .ic{width:20px;height:20px;color:#4ade80;margin-top:1px}
+  .blk{border-top:1px dashed rgba(255,255,255,.12);padding-top:16px;margin-top:4px}
+  .btn.ghost{background:rgba(255,255,255,.06)}
+  .res{text-align:center;padding:8px 4px 4px}
+  .res .rtag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .res .range{font:800 clamp(28px,6vw,38px)/1.1 'Montserrat',sans-serif;margin:10px 0 6px}
+  .res .range small{font-size:.5em;color:var(--muted);font-weight:700}
+  .res .mid{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(226,35,26,.12);border:1px solid var(--red-dim);font-size:13px;font-weight:700;color:#ffd0cc}
+  .res .bar{position:relative;height:10px;border-radius:10px;margin:26px 6px 8px;background:linear-gradient(90deg,#3a3d42,var(--red),#3a3d42)}
+  .res .bar i{position:absolute;top:50%;left:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--red);transform:translate(-50%,-50%)}
+  .res .bar-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);padding:0 2px}
+  .res p{color:#cfd2d9;font-size:14px;line-height:1.6;margin:20px auto;max-width:440px}
+  .res .src{font-size:11.5px;color:var(--muted);margin-top:14px}
+  .res .okc{width:64px;height:64px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 0 0 9px rgba(31,157,85,.18)}
+  .res .okc .ic{width:32px;height:32px;stroke:#fff;stroke-width:2.6}
+  .res .acts2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   @media(max-width:640px){.habiclic-logo .big{font-size:26px;}.habiclic-logo .small{font-size:15px;}}
   .top-actions{display:flex;gap:10px;}
   .lang{position:relative;}
@@ -102,6 +146,8 @@
   .filters select{background:transparent;color:var(--white);border:0;padding:0;font:700 13.5px/1 'Inter',sans-serif;max-width:170px;cursor:pointer;transition:none;}
   .filters select:focus{outline:none;}
   .filters .clear{height:44px;border-radius:999px;align-self:center;}
+  .btn.clear.lit{background:linear-gradient(115deg,#6b430e 0%,#9c6a1c 40%,#e8a339 70%,#f4c469 100%);background-size:180% 100%;border-color:#c98a2a;color:var(--black);font-weight:800;box-shadow:0 10px 26px -10px rgba(140,95,20,.55);animation:fClearPulse 1.8s ease-in-out infinite;}
+  @keyframes fClearPulse{0%,100%{box-shadow:0 10px 26px -10px rgba(140,95,20,.55);}50%{box-shadow:0 14px 34px -8px rgba(232,163,57,.9);}}
   /* En móvil, Zona/Precio máx./Habitaciones/Limpiar en rejilla 2×2 en vez de
      apiladas una debajo de otra con distinto ancho cada una (quedaba
      descompensado: una pastilla ocupaba casi toda la fila y la siguiente
@@ -221,6 +267,8 @@
      de .mapwrap, que queda colapsado al sacarse el mapa de ahí). */
   .mapwrap.has-detail .navarrow{position:fixed;z-index:2600;}
   @media(max-width:640px){.navarrow{top:calc(max(46vh,340px)/2);width:44px;height:44px}.navarrow svg{width:19px;height:19px}.navarrow.prev{left:10px}.navarrow.next{right:10px}.mapwrap.has-detail .navarrow.prev{left:10px}}
+  .map-restore-float{position:fixed;top:14px;left:calc(min(380px,92vw) + 14px);z-index:2600;}
+  @media(max-width:640px){.map-restore-float{top:10px;left:10px;padding:9px 16px;font-size:12.5px;}}
   .mapwrap{position:relative;margin-top:6px;}
   .mapwrap #map{margin-top:0;}
   /* Ficha de la propiedad: por defecto es un panel "al costado", como
@@ -813,7 +861,7 @@
 <div id="demoBar" class="demo" hidden>MODO DEMO — datos de ejemplo. Configura <b>API_URL</b> en index.html para mostrar tus propiedades en venta reales.</div>
 <header>
   <div class="wrap top">
-    <div class="brandrow" aria-label="HabiClic" style="margin-left:22px"><span class="habiclic-logo"><span class="big">H</span><span class="small">ABI</span><span class="big c">C</span><span class="small">LIC</span></span></div>
+    <a class="brandrow" aria-label="HabiClic — ir a la home" title="Ir a la home de HabiClic" href="https://www.habiclic.com/" style="margin-left:22px;text-decoration:none"><span class="habiclic-logo"><span class="big">H</span><span class="small">ABI</span><span class="big c">C</span><span class="small">LIC</span></span></a>
     <div class="lang" id="lang">
       <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Idioma / Language / Sprache / Langue / Язык">
         <span class="lang-flag" id="langFlag" aria-hidden="true"><svg viewBox="0 0 32 32" preserveAspectRatio="xMidYMid slice"><rect width="32" height="32" fill="#c60b1e"/><rect y="8" width="32" height="16" fill="#ffc400"/></svg></span>
@@ -829,6 +877,7 @@
       </nav>
     </div>
     <div class="top-actions">
+      <a class="btn" href="https://www.habiclic.com/" aria-label="Ir a la home de HabiClic" title="Ir a la home de HabiClic"><svg class="ic"><use href="#i-home"/></svg></a>
       <button class="btn" id="copyAll" type="button">🔗 <span>Copiar enlace</span></button>
       <a class="btn wa" id="waTop" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </div>
@@ -858,7 +907,7 @@
     <label><span class="flab"><svg><use href="#i-pin"/></svg>Zona</span><select id="fZona"><option value="">Todas</option></select></label>
     <label><span class="flab"><svg><use href="#i-euro"/></svg>Precio máx.</span><select id="fPrecio"><option value="">Sin límite</option></select></label>
     <label><span class="flab"><svg><use href="#i-bed"/></svg>Habitaciones</span><select id="fHab"><option value="">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option></select></label>
-    <button class="btn clear" id="fClear" type="button">Limpiar</button>
+    <button class="btn clear" id="fClear" type="button">Restaurar mapa</button>
   </div>
 
   <div class="listbar">
@@ -874,6 +923,7 @@
     <aside class="detail" id="detail" aria-live="polite" aria-label="Detalle de la propiedad"></aside>
     <button class="navarrow prev" id="navPrev" type="button" aria-label="Propiedad anterior" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
     <button class="navarrow next" id="navNext" type="button" aria-label="Propiedad siguiente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    <button class="btn clear map-restore-float" id="mapRestoreFloat" type="button" hidden>Restaurar mapa</button>
   </div>
   <div class="status" id="status"><span id="statusTxt">Cargando propiedades…</span><button class="btn" id="retry" type="button" hidden>↻ Reintentar</button></div>
 
@@ -882,13 +932,12 @@
     <div class="who">
       <img class="fer-photo" src="fer-rojo.webp" alt="Fernando Benítez, Fincas A.G. Núñez" width="104" height="104" loading="lazy">
       <div>
-        <h2>¿Tienes una propiedad para vender o buscas comprar con prioridad?</h2>
-        <p>Te ayudo a vender tu casa en tiempo récord. Trabajo y colaboro con importantes agencias consolidadas de Barcelona, lo que multiplica la visibilidad de tu propiedad y acelera la venta. Cuéntame tu caso y te respondo yo personalmente, sin intermediarios.</p>
+        <h2>¿Cuánto vale tu propiedad hoy?</h2>
+        <p>Descúbrelo gratis en menos de dos minutos. Te doy una estimación al momento con los precios de mercado de tu zona y después la afino yo mismo, por WhatsApp y sin intermediarios.</p>
       </div>
     </div>
     <div class="cta-btns">
-      <button class="btn gold" type="button" data-lead="owner">Tengo un piso para vender</button>
-      <button class="btn red" type="button" data-lead="tenant">Busco piso para comprar y quiero prioridad</button>
+      <button class="btn gold" type="button" data-valora><svg class="ic"><use href="#i-target"/></svg><span>Valora tu propiedad gratis</span></button>
     </div>
   </section>
 
@@ -1245,6 +1294,207 @@
     </div>
   </dialog>
 
+  <dialog id="valDlg" aria-labelledby="valTitle">
+    <form id="valForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <button class="x" type="button" data-vclose aria-label="Cerrar">×</button>
+      <input type="hidden" name="access_key" value="77447d6b-9902-4e95-bde8-d14e3fed7375">
+      <input type="hidden" name="subject" value="HabiClic · Nueva valoración de propiedad">
+      <input type="hidden" name="from_name" value="Mapa de pisos en venta · Valora tu propiedad">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div id="valHead">
+        <h2 id="valTitle">Valora tu propiedad</h2>
+        <p class="sub">Tres pasos, menos de dos minutos. Al final ves tu estimación.</p>
+        <ol class="wsteps" aria-hidden="true">
+          <li class="on" data-s="1"><span class="dot" data-ico="i-home"><svg class="ic"><use href="#i-home"/></svg></span>Propiedad</li>
+          <li class="wbar"><i></i></li>
+          <li data-s="2"><span class="dot" data-ico="i-ruler"><svg class="ic"><use href="#i-ruler"/></svg></span>Detalles</li>
+          <li class="wbar"><i></i></li>
+          <li data-s="3"><span class="dot" data-ico="i-user"><svg class="ic"><use href="#i-user"/></svg></span>Tú</li>
+        </ol>
+      </div>
+
+      <!-- PASO 1 -->
+      <section class="stp on" data-step="1">
+        <h3>¿Qué quieres hacer?</h3>
+        <p class="hint">Así sé si calcular precio de venta o renta mensual.</p>
+        <div class="fld">
+          <div class="chips c2">
+            <label class="chip big"><input type="radio" name="operacion" value="Venta" checked><span><svg class="ic"><use href="#i-home"/></svg><b>Vender<small>Precio de venta</small></b></span></label>
+            <label class="chip big"><input type="radio" name="operacion" value="Alquiler"><span><svg class="ic"><use href="#i-key"/></svg><b>Alquilar<small>Renta mensual</small></b></span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <span class="lb">Tipo de vivienda</span>
+          <div class="chips c5">
+            <label class="chip"><input type="radio" name="tipo" value="Piso" checked><span><svg class="ic"><use href="#i-piso"/></svg>Piso</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="Ático"><span><svg class="ic"><use href="#i-atico"/></svg>Ático</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="Dúplex"><span><svg class="ic"><use href="#i-duplex"/></svg>Dúplex</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="Casa"><span><svg class="ic"><use href="#i-home"/></svg>Casa</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="Local comercial"><span><svg class="ic"><use href="#i-shop"/></svg>Local</span></label>
+          </div>
+        </div>
+        <div class="fld" id="fDistrito">
+          <label class="lb" for="vDistrito">Distrito<span class="req">*</span></label>
+          <select id="vDistrito" name="distrito"></select>
+          <span class="ferr"></span>
+        </div>
+        <div class="fld" id="fAddr">
+          <label class="lb" for="vBarrio">Dirección exacta<span class="req">*</span></label>
+          <input id="vBarrio" name="direccion" autocomplete="street-address" placeholder="Ej. C/ Parlament 24, 3.º 2.ª">
+          <span class="addr-hint"><svg class="ic"><use href="#i-shield"/></svg>Calle, número y piso. Solo la veo yo: no se publica ni se comparte.</span>
+          <span class="ferr"></span>
+        </div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="stp" data-step="2">
+        <h3>Cuéntame cómo es</h3>
+        <p class="hint">Lo que sepas, aunque sea aproximado.</p>
+        <div class="g2">
+          <div class="fld" id="fM2">
+            <label class="lb" for="vM2">Superficie<span class="req">*</span></label>
+            <div class="sfx-wrap"><input id="vM2" name="m2" type="number" inputmode="numeric" min="15" max="5000" placeholder="75"><span class="sfx">m²</span></div>
+            <span class="ferr"></span>
+          </div>
+          <div class="fld">
+            <label class="lb" for="vYear">Año de construcción</label>
+            <select id="vYear" name="ano_construccion"></select>
+          </div>
+        </div>
+
+        <div id="blkHome">
+          <div class="g2">
+            <div class="fld">
+              <label class="lb" for="vHab">Habitaciones</label>
+              <select id="vHab" name="habitaciones"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
+            </div>
+            <div class="fld">
+              <label class="lb" for="vBan">Baños</label>
+              <select id="vBan" name="banos"><option selected>1</option><option>2</option><option>3</option><option>4+</option></select>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="fld">
+              <label class="lb" for="vPlanta">Planta</label>
+              <select id="vPlanta" name="planta"></select>
+            </div>
+            <div class="fld">
+              <label class="lb" for="vAsc">Ascensor</label>
+              <select id="vAsc" name="ascensor"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="blkLocal" hidden>
+          <div class="g2">
+            <div class="fld">
+              <label class="lb" for="vCalle">¿A pie de calle?</label>
+              <select id="vCalle" name="pie_de_calle"></select>
+            </div>
+            <div class="fld">
+              <label class="lb" for="vEsc">Escaparates</label>
+              <select id="vEsc" name="escaparates"><option>0</option><option selected>1</option><option>2</option><option>3</option><option value="4+">4+</option></select>
+            </div>
+          </div>
+          <div class="fld">
+            <label class="lb" for="vLic">Licencia de actividad</label>
+            <select id="vLic" name="licencia"></select>
+          </div>
+          <div class="g2">
+            <div class="fld">
+              <label class="lb" for="vHumo">Salida de humos</label>
+              <select id="vHumo" name="salida_humos"></select>
+            </div>
+            <div class="fld">
+              <label class="lb" for="vTerrL">Terraza</label>
+              <select id="vTerrL" name="terraza_local"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="fld">
+          <span class="lb">Estado</span>
+          <div class="chips c4" id="estadoChips"></div>
+        </div>
+
+        <div class="fld" id="fExtras">
+          <span class="lb">Extras<span class="opt">(marca los que tenga)</span></span>
+          <div class="chips" id="extrasChips"></div>
+        </div>
+
+        <div class="blk">
+          <div class="fld">
+            <span class="lb">¿Está libre o alquilado?</span>
+            <div class="chips c2">
+              <label class="chip big"><input type="radio" name="ocupacion" value="Libre" checked><span><svg class="ic"><use href="#i-key"/></svg><b>Libre<small>Sin inquilino</small></b></span></label>
+              <label class="chip big"><input type="radio" name="ocupacion" value="Con inquilino"><span><svg class="ic"><use href="#i-usercheck"/></svg><b>Alquilado<small>Con inquilino</small></b></span></label>
+            </div>
+          </div>
+          <div class="cond" id="condTen" hidden>
+            <div class="g2">
+              <div class="fld">
+                <label class="lb" for="vRentPaid">¿Cuánto paga al mes?</label>
+                <div class="sfx-wrap"><input id="vRentPaid" name="renta_inquilino" type="number" inputmode="numeric" min="0" placeholder="1.200"><span class="sfx">€</span></div>
+              </div>
+              <div class="fld">
+                <label class="lb" for="vContract">Fin del contrato<span class="opt">(opcional)</span></label>
+                <input id="vContract" name="fin_contrato" type="month">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 3 -->
+      <section class="stp" data-step="3">
+        <h3>¿A quién le envío el detalle?</h3>
+        <p class="hint">Ves la estimación al momento y te la afino por WhatsApp, sin llamadas de sorpresa.</p>
+        <div class="visit-note"><svg class="ic"><use href="#i-home"/></svg><span>Aun así, la valoración más precisa es la que hago en persona, visitando el inmueble. También es gratis y sin compromiso.</span></div>
+        <div class="fld" id="fNombre">
+          <label class="lb" for="vNombre">Nombre<span class="req">*</span></label>
+          <input id="vNombre" name="nombre" autocomplete="name" placeholder="Tu nombre">
+          <span class="ferr"></span>
+        </div>
+        <div class="g2">
+          <div class="fld" id="fWa">
+            <label class="lb" for="vWa">WhatsApp<span class="req">*</span></label>
+            <input id="vWa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+34 600 000 000">
+            <span class="ferr"></span>
+          </div>
+          <div class="fld" id="fEmail">
+            <label class="lb" for="vEmail">Email<span class="req">*</span></label>
+            <input id="vEmail" name="email" type="email" autocomplete="email" placeholder="tu@email.com">
+            <span class="ferr"></span>
+          </div>
+        </div>
+        <div class="fld">
+          <span class="lb">¿Cómo prefieres seguir?</span>
+          <div class="chips c3">
+            <label class="chip"><input type="radio" name="siguiente_paso" value="WhatsApp" checked><span><svg class="ic"><use href="#i-chat"/></svg>Por WhatsApp</span></label>
+            <label class="chip"><input type="radio" name="siguiente_paso" value="Llamada"><span><svg class="ic"><use href="#i-phone"/></svg>Una llamada</span></label>
+            <label class="chip"><input type="radio" name="siguiente_paso" value="Visita gratuita"><span><svg class="ic"><use href="#i-cal"/></svg>Visita gratuita</span></label>
+          </div>
+        </div>
+        <div class="fld" id="fConsent" style="margin-bottom:0">
+          <label class="chk"><input type="checkbox" id="vConsent" name="consentimiento" value="Sí"><span>Acepto que se usen mis datos para enviarme la valoración y contactarme. <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></span></label>
+          <span class="ferr"></span>
+        </div>
+      </section>
+
+      <div id="valNav">
+        <p class="lmsg" id="vMsg" role="status" aria-live="polite"></p>
+        <div class="wnav">
+          <button class="btn" type="button" id="vBack" hidden><svg class="ic"><use href="#i-prev"/></svg>Atrás</button>
+          <button class="btn red" type="button" id="vNext">Siguiente<svg class="ic"><use href="#i-next"/></svg></button>
+          <button class="btn red" type="submit" id="vSend" hidden><svg class="ic"><use href="#i-target"/></svg>Ver mi estimación</button>
+        </div>
+      </div>
+
+      <div class="res" id="vRes" hidden role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
+
 
   <section class="ig" id="instagram" aria-labelledby="igTitle">
     <!-- NOTA PARA FER: confirma el @ real de Instagram de AG Núñez; "fer_real_estate" es una suposición de placeholder -->
@@ -1278,18 +1528,30 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="footer-brand">
-      <span class="habiclic-logo"><span class="big">H</span><span class="small">ABI</span><span class="big c">C</span><span class="small">LIC</span></span>
-      <span class="rule"></span>
-      <span class="signature">FERNANDO BENÍTEZ</span>
+  <div class="wrap foot">
+    <div>
+      <div class="footer-brand">
+        <a href="https://www.habiclic.com/" aria-label="HabiClic — ir a la home" title="Ir a la home de HabiClic" style="text-decoration:none"><span class="habiclic-logo"><span class="big">H</span><span class="small">ABI</span><span class="big c">C</span><span class="small">LIC</span></span></a>
+        <span class="rule"></span>
+        <span class="signature">FERNANDO BENÍTEZ</span>
+      </div>
+      <div style="margin-top:14px">© 2026 HabiClic · Barcelona</div>
     </div>
-    © 2026 HabiClic · Barcelona
-    <div class="fl">
-      <a href="tel:+34672907381">+34 672 907 381</a>
-      <a href="mailto:fdbenitezr@gmail.com">fdbenitezr@gmail.com</a>
-      <a href="https://fer-benitez.github.io/consultor/privacidad.html">Privacidad</a>
-      <a href="https://fer-benitez.github.io/consultor/privacidad.html#cookies" data-cookie-settings>Cookies</a>
+    <div class="foot-right">
+      <div class="fer">
+        <img src="fer-rojo.webp" alt="Fernando Benítez, fundador de HabiClic" width="58" height="58" loading="lazy">
+        <div>
+          <b>Fernando Benítez</b>
+          <small>Fundador de HabiClic</small>
+          <a class="btn li" href="https://www.linkedin.com/in/fernando-benitez-rojas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.23-1.82 2.5v4.84h-4z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="fl">
+        <a href="tel:+34672907381">+34 672 907 381</a>
+        <a href="mailto:fer@habiclic.com">fer@habiclic.com</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="privacidad.html#cookies" data-cookie-settings>Cookies</a>
+      </div>
     </div>
   </div>
 </footer>
@@ -1444,12 +1706,28 @@
   // Finca Regia: filtro único (no pareado), apagado = se ven todas.
   var fincaRegiaFiltro = false;
 
+  var mapTouched = false;
+  function markMapTouched(){
+    if(mapTouched) return;
+    mapTouched = true;
+    var btn = $('fClear'); if(btn) btn.classList.add('lit');
+    var btn2 = $('mapRestoreFloat'); if(btn2) btn2.classList.add('lit');
+  }
+  function resetMapViewOnly(){
+    try{ map.setView(CENTER,12); }catch(err){}
+    mapTouched = false;
+    var btn = $('fClear'); if(btn) btn.classList.remove('lit');
+    var btn2 = $('mapRestoreFloat'); if(btn2) btn2.classList.remove('lit');
+  }
+
   function initMap(){
     map = L.map('map',{scrollWheelZoom:false,zoomControl:false}).setView(CENTER,12);
     L.control.zoom({position:'topright'}).addTo(map);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
     layer = L.layerGroup().addTo(map);
     map.on('click',hideDetail);
+    map.on('zoomend',markMapTouched);
+    map.on('dragend',markMapTouched);
   }
 
 
@@ -1806,7 +2084,7 @@
     layer.clearLayers(); markers = {}; byId = {};
     (shown||[]).forEach(function(p){
       var mk = L.marker([p.lat,p.lng],{icon:L.divIcon({html:pinHtmlFor(p),className:'',iconSize:[34,42],iconAnchor:[17,40],popupAnchor:[0,-36]}),title:p.titulo,alt:p.titulo}).addTo(layer);
-      mk.on('click',function(){ open(p.id); });
+      mk.on('click',function(){ open(p.id); markMapTouched(); });
       markers[p.id] = mk; byId[p.id] = p;
     });
   }
@@ -1826,6 +2104,7 @@
     var wasOpen = !!sel;
     sel = null; detailFs = false;
     $('detail').classList.remove('open','fs'); $('mapwrap').classList.remove('has-detail');
+    $('mapRestoreFloat').hidden = true;
     document.querySelectorAll('.row.active').forEach(function(c){c.classList.remove('active');});
     if(wasOpen){
       exitMapFullscreen();
@@ -1850,6 +2129,7 @@
     var d = $('detail'); d.innerHTML = detailHTML(p); d.classList.remove('fs'); d.scrollTop = 0; d.classList.add('open');
     $('mapwrap').classList.remove('has-detail');
     detailFs = false;
+    $('mapRestoreFloat').hidden = false;
     layoutCarousel(d);
     document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
     if(wasFs) setDetailFs(true);
@@ -1893,9 +2173,11 @@
     }
     if(fs){
       $('mapwrap').classList.add('has-detail');
+      $('mapRestoreFloat').hidden = true;
       enterMapFullscreenFor(p);
     } else {
       $('mapwrap').classList.remove('has-detail');
+      $('mapRestoreFloat').hidden = false;
       exitMapFullscreen();
     }
     layoutCarousel(d);
@@ -1920,7 +2202,7 @@
     list.forEach(function(p){
       var pinHtml = pinHtmlFor(p);
       var m = L.marker([p.lat,p.lng],{icon:L.divIcon({html:pinHtml,className:'',iconSize:[34,42],iconAnchor:[17,40],popupAnchor:[0,-36]}),title:p.titulo,alt:p.titulo}).addTo(layer);
-      m.on('click',function(){ open(p.id); });
+      m.on('click',function(){ open(p.id); markMapTouched(); });
       markers[p.id]=m; byId[p.id]=p; bounds.push([p.lat,p.lng]);
 
       var b = document.createElement('button'); b.type='button'; b.className='row'; b.dataset.id=p.id;
@@ -2133,7 +2415,12 @@
   $('copyAll').addEventListener('click',function(){ share(tr('Mira las propiedades en venta disponibles ahora en Barcelona:'),base); });
   $('retry').addEventListener('click',load);
   ['fZona','fPrecio','fHab'].forEach(function(id){ $(id).addEventListener('change',applyFilters); });
-  $('fClear').addEventListener('click',function(){ $('fZona').value='';$('fPrecio').value='';$('fHab').value=''; applyFilters(); });
+  $('fClear').addEventListener('click',function(){
+    $('fZona').value='';$('fPrecio').value='';$('fHab').value='';
+    applyFilters();
+    resetMapViewOnly();
+  });
+  $('mapRestoreFloat').addEventListener('click',function(){ resetMapViewOnly(); });
   // Helper genérico: liga un par de botones (uno de cada estado, p.ej.
   // Venta/Alquiler o Vivienda/Local) a un objeto de estado compartido, en
   // cualquiera de las dos filas (la de arriba del mapa o la de los reels),
@@ -2797,6 +3084,240 @@
     });
     resetWizard(); mode('owner');
   })();
+})();
+</script>
+<script>
+(function(){
+  /* ====== Valora tu propiedad (importado de HabiClic) ====== */
+  var WA_NUMBER = '34672907381';
+  var DATA_DATE = '12/2026';
+  var DISTRITOS = [
+    {id:'ciutat-vella',       n:'Ciutat Vella',         v:4820, a:24.9},
+    {id:'eixample',           n:'Eixample',             v:6467, a:26.2},
+    {id:'sants-montjuic',     n:'Sants-Montjuïc',       v:4605, a:20.9},
+    {id:'les-corts',          n:'Les Corts',            v:6432, a:20.0},
+    {id:'sarria-sant-gervasi',n:'Sarrià-Sant Gervasi',  v:7127, a:22.1},
+    {id:'gracia',             n:'Gràcia',               v:5559, a:22.2},
+    {id:'horta-guinardo',     n:'Horta-Guinardó',       v:4091, a:16.7},
+    {id:'nou-barris',         n:'Nou Barris',           v:3205, a:14.4},
+    {id:'sant-andreu',        n:'Sant Andreu',          v:4010, a:16.8},
+    {id:'sant-marti',         n:'Sant Martí',           v:5020, a:24.2}
+  ];
+
+  var $v = function(id){ return document.getElementById(id); };
+  var escV = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+  var waV = function(text){ return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text); };
+  function eurV(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'; }
+
+  var f = $v('valForm'), dlg = $v('valDlg'), msg = $v('vMsg');
+  var step = 1, TOTAL = 3, lastResult = null;
+  var ESTADOS = [ ['A reformar',.85,'i-ruler'], ['Buen estado',1,'i-check'], ['Reformado',1.08,'i-spark'], ['A estrenar',1.14,'i-bolt'] ];
+  var EXTRAS = [ ['Terraza',.05], ['Balcón',.015], ['Exterior',.03], ['Parking',.03], ['Trastero',.015], ['Aire acondicionado',.015], ['Calefacción',.01], ['Vistas',.03], ['Piscina',.03], ['Amueblado',0] ];
+  var YEARS = [ ['No lo sé',1], ['Antes de 1940',.97], ['1940-1979',.94], ['1980-1999',1], ['2000-2015',1.04], ['Después de 2015',1.08] ];
+  var LICS = [ ['Sin licencia / no lo sé',.97], ['Comercio u oficina',1], ['Restauración sin humos',1.05], ['Restauración con humos',1.12], ['Otra actividad',1] ];
+  var LOCAL_VENTA_FACTOR = .55, LOCAL_ALQ_FACTOR = .65, LOCAL_YIELD = .065, TENANT_DISCOUNT = .85;
+  var PLANTAS = [ ['Bajo'], ['1-3'], ['4+'], ['Casa'] ];
+
+  function buildSelects(){
+    var d = $v('vDistrito'), cur = d.value;
+    d.innerHTML = '<option value="">Elige el distrito…</option>'+DISTRITOS.map(function(x){ return '<option value="'+x.id+'">'+escV(x.n)+'</option>'; }).join('')+'<option value="otra">Fuera de Barcelona ciudad</option>';
+    d.value = cur;
+    var p = $v('vPlanta'), pc = p.value || '1-3';
+    p.innerHTML = PLANTAS.map(function(x){ return '<option value="'+x[0]+'">'+x[0]+'</option>'; }).join(''); p.value = pc;
+    var a = $v('vAsc'), ac = a.value || 'Sí';
+    a.innerHTML = '<option value="Sí">Sí</option><option value="No">No</option>'; a.value = ac;
+    function opts(el, list, def){ var c = el.value || def; el.innerHTML = list.map(function(x){ return '<option value="'+escV(x[0])+'">'+escV(x[0])+'</option>'; }).join(''); el.value = c; }
+    opts($v('vYear'), YEARS, 'No lo sé');
+    opts($v('vLic'), LICS, 'Comercio u oficina');
+    opts($v('vCalle'), [['Sí'],['No']], 'Sí');
+    opts($v('vHumo'), [['No'],['Sí']], 'No');
+    opts($v('vTerrL'), [['No'],['Sí']], 'No');
+    var ce = (f.querySelector('input[name=estado]:checked')||{}).value || 'Buen estado';
+    $v('estadoChips').innerHTML = ESTADOS.map(function(x){ return '<label class="chip"><input type="radio" name="estado" value="'+x[0]+'"'+(x[0]===ce?' checked':'')+'><span><svg class="ic"><use href="#'+x[2]+'"/></svg>'+escV(x[0])+'</span></label>'; }).join('');
+    var on = [].map.call(f.querySelectorAll('[data-extra]:checked'),function(i){return i.value;});
+    $v('extrasChips').innerHTML = EXTRAS.map(function(x){ return '<label class="chip"><input type="checkbox" data-extra value="'+x[0]+'"'+(on.indexOf(x[0])!==-1?' checked':'')+'><span>'+escV(x[0])+'</span></label>'; }).join('');
+  }
+
+  function isLocal(){ return (f.querySelector('input[name=tipo]:checked')||{}).value === 'Local comercial'; }
+  function setBlock(el, on){ el.hidden = !on; [].forEach.call(el.querySelectorAll('input,select'), function(i){ i.disabled = !on; }); }
+  function syncType(){ var loc = isLocal(); setBlock($v('blkHome'), !loc); setBlock($v('blkLocal'), loc); setBlock($v('fExtras'), !loc); }
+  function syncOcc(){ var ten = (f.querySelector('input[name=ocupacion]:checked')||{}).value === 'Con inquilino'; setBlock($v('condTen'), ten); }
+  f.addEventListener('change', function(e){
+    if(e.target.name==='tipo') syncType();
+    if(e.target.name==='ocupacion') syncOcc();
+  });
+  var secs = [].slice.call(f.querySelectorAll('.stp')), lis = [].slice.call(f.querySelectorAll('.wsteps li[data-s]')), bars = [].slice.call(f.querySelectorAll('.wsteps li.wbar'));
+  function setStep(n){
+    step = n;
+    secs.forEach(function(s){ s.classList.toggle('on', +s.dataset.step===n); });
+    lis.forEach(function(li){
+      var s=+li.dataset.s, dot=li.querySelector('.dot');
+      li.classList.toggle('on', s===n); li.classList.toggle('done', s<n);
+      dot.innerHTML = '<svg class="ic"><use href="#'+(s<n?'i-check':dot.dataset.ico)+'"/></svg>';
+    });
+    bars.forEach(function(b,i){ b.classList.toggle('full', n>i+1); });
+    $v('vBack').hidden = n===1; $v('vNext').hidden = n===TOTAL; $v('vSend').hidden = n!==TOTAL;
+    msg.textContent=''; msg.className='lmsg'; dlg.scrollTop = 0;
+    if(window.fbTrack) fbTrack('valora_step',{step:n});
+  }
+  function mark(id, ok, errText){
+    var w = $v(id); w.classList.remove('bad'); void w.offsetWidth;
+    if(!ok) w.classList.add('bad');
+    var e = w.querySelector('.ferr'); if(e) e.textContent = ok ? '' : errText;
+    return ok;
+  }
+  var okMail = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  var okTel = function(v){ var d=v.replace(/\D/g,''); return d.length>=9 && d.length<=15; };
+  function m2v(){ return parseFloat($v('vM2').value); }
+  function okAddr(){ var v=$v('vBarrio').value.trim(); return v.length>=6 && /\d/.test(v); }
+  function v1(){ var a = mark('fDistrito', !!$v('vDistrito').value, 'Elige un distrito'); var b = mark('fAddr', okAddr(), 'Escribe la dirección completa (calle y número)'); return a&&b; }
+  function v2(){ var m=m2v(); return mark('fM2', m>=15 && m<=5000, 'Indica los metros (entre 15 y 5.000)'); }
+  function v3(){
+    var a = mark('fNombre', $v('vNombre').value.trim().length>=2, 'Dime tu nombre');
+    var b = mark('fWa', okTel($v('vWa').value), 'Pon un WhatsApp válido (mínimo 9 cifras)');
+    var c = mark('fEmail', okMail($v('vEmail').value.trim()), 'Pon un email válido, por ejemplo nombre@correo.com');
+    var d = mark('fConsent', $v('vConsent').checked, 'Necesito tu OK para enviarte la valoración');
+    return a&&b&&c&&d;
+  }
+  function failV(){ msg.className='lmsg err'; msg.textContent='Faltan datos obligatorios (*)'; var b=f.querySelector('.stp.on .fld.bad input, .stp.on .fld.bad select'); if(b) b.focus(); }
+  $v('vNext').addEventListener('click',function(){
+    if(step===1 && !v1()) return failV();
+    if(step===2 && !v2()) return failV();
+    setStep(step+1);
+  });
+  $v('vBack').addEventListener('click',function(){ setStep(step-1); });
+  f.addEventListener('keydown',function(e){
+    if(e.key!=='Enter' || e.target.tagName==='BUTTON') return;
+    e.preventDefault(); if(step<TOTAL) $v('vNext').click(); else f.requestSubmit($v('vSend'));
+  });
+  f.addEventListener('input',function(e){
+    var w = e.target.closest('.fld.bad'); if(!w) return;
+    var id = w.id, ok = id==='fDistrito' ? !!$v('vDistrito').value : id==='fAddr' ? okAddr() : id==='fM2' ? (m2v()>=15&&m2v()<=5000) : id==='fNombre' ? $v('vNombre').value.trim().length>=2 : id==='fWa' ? okTel($v('vWa').value) : id==='fEmail' ? okMail($v('vEmail').value.trim()) : id==='fConsent' ? $v('vConsent').checked : false;
+    if(ok){ w.classList.remove('bad'); var er=w.querySelector('.ferr'); if(er) er.textContent=''; }
+  });
+  f.addEventListener('change',function(e){ if(e.target.id==='vConsent' || e.target.id==='vDistrito') e.target.dispatchEvent(new Event('input',{bubbles:true})); });
+
+  /* ---- cálculo de la estimación ----
+     precio de zona (€/m²) × superficie × ajustes por estado, tipo, planta/ascensor,
+     tamaño y extras. Se muestra una horquilla de ±7 % alrededor del valor central. */
+  function estimate(){
+    var dId = $v('vDistrito').value; var D = DISTRITOS.filter(function(x){return x.id===dId;})[0];
+    if(!D) return null;
+    var rent = (f.querySelector('input[name=operacion]:checked')||{}).value === 'Alquiler';
+    var loc = isLocal(), sup = m2v(), k = 1;
+    var base = loc ? (rent ? D.a*LOCAL_ALQ_FACTOR : D.v*LOCAL_VENTA_FACTOR) : (rent ? D.a : D.v);
+    var est = (f.querySelector('input[name=estado]:checked')||{}).value;
+    ESTADOS.forEach(function(x){ if(x[0]===est) k *= x[1]; });
+    var yr = $v('vYear').value; YEARS.forEach(function(x){ if(x[0]===yr) k *= x[1]; });
+    if(loc){
+      if($v('vCalle').value==='No') k *= .65;
+      k *= ({'0':.92,'1':1,'2':1.05,'3':1.08,'4+':1.1}[$v('vEsc').value] || 1);
+      var lic = $v('vLic').value; LICS.forEach(function(x){ if(x[0]===lic) k *= x[1]; });
+      if($v('vHumo').value==='Sí' && lic!=='Restauración con humos') k *= 1.08;
+      if($v('vTerrL').value==='Sí') k *= 1.05;
+      if(sup < 40) k *= 1.08; else if(sup > 300) k *= .9;
+    } else {
+      var tipo = (f.querySelector('input[name=tipo]:checked')||{}).value;
+      k *= ({'Ático':1.08,'Dúplex':1.04,'Casa':1.08}[tipo] || 1);
+      var pl = $v('vPlanta').value, asc = $v('vAsc').value;
+      if(pl==='Bajo') k *= .92;
+      else if(pl==='1-3' && asc==='No') k *= .95;
+      else if(pl==='4+') k *= (asc==='No' ? .88 : 1.03);
+      var ban = $v('vBan').value; if(ban==='2') k *= 1.02; else if(ban==='3'||ban==='4+') k *= 1.04;
+      if(sup < 45) k *= 1.06; else if(sup > 130) k *= .94;
+      var extra = 0;
+      [].forEach.call(f.querySelectorAll('[data-extra]:checked'),function(i){
+        EXTRAS.forEach(function(x){ if(x[0]===i.value) extra += x[1]; });
+        if(rent && i.value==='Amueblado') extra += .04;
+      });
+      k *= (1 + extra);
+    }
+    var mid = base * sup * k, tenantAdj = false;
+    var ten = (f.querySelector('input[name=ocupacion]:checked')||{}).value === 'Con inquilino';
+    var paid = parseFloat($v('vRentPaid').value) || 0;
+    if(ten && !rent){
+      if(loc && paid > 0){ mid = .7*(paid*12/LOCAL_YIELD) + .3*mid; tenantAdj = true; }
+      else if(!loc){ mid *= TENANT_DISCOUNT; tenantAdj = true; }
+    }
+    var stp = rent ? 10 : 1000, round = function(v){ return Math.round(v/stp)*stp; };
+    return { rent:rent, local:loc, tenant:tenantAdj, distrito:D.n, m2:sup, eurM2:mid/sup, mid:round(mid), min:round(mid*.93), max:round(mid*1.07) };
+  }
+  function rangeTxt(r){ var mo = r.rent ? '/mes' : ''; return eurV(r.min)+' – '+eurV(r.max)+mo; }
+  function firstName(){ return ($v('vNombre').value||'').trim().split(/\s+/)[0]; }
+  function renderResult(r){
+    var box = $v('vRes');
+    if(r.other){
+      box.innerHTML = '<div class="okc"><svg class="ic"><use href="#i-check"/></svg></div>'+
+        '<h2 style="padding:0">¡Recibido, '+escV(firstName())+'!</h2>'+
+        '<p>Tu propiedad está fuera de Barcelona ciudad, así que la valoro yo personalmente. Te escribo por WhatsApp con la estimación muy pronto.</p>'+
+        '<div class="acts2"><a class="btn wa" href="'+escV(waV('Hola, acabo de pedir una valoración en HabiClic para una propiedad fuera de Barcelona ciudad.'))+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Hablar ahora por WhatsApp</a></div>';
+      return;
+    }
+    var mo = r.rent ? '<small>/mes</small>' : '';
+    var perM2 = r.rent ? (String(r.eurM2.toFixed(1)).replace('.',',')+' €/m²') : (eurV(r.eurM2)+'/m²');
+    box.innerHTML =
+      '<span class="rtag">'+(r.rent?'Renta mensual estimada':'Precio de venta estimado')+' · '+escV(r.distrito)+'</span>'+
+      '<div class="range">'+escV(eurV(r.min))+' – '+escV(eurV(r.max))+mo+'</div>'+
+      '<span class="mid">Valor central: '+escV(eurV(r.mid)+(r.rent?'/mes':''))+' · '+escV(perM2)+'</span>'+
+      '<div class="bar"><i></i></div><div class="bar-l"><span>Prudente</span><span>Optimista</span></div>'+
+      '<p>'+escV(firstName())+', es una estimación orientativa basada en precios medios de '+escV(r.distrito)+' ajustados a tu inmueble. Te escribo por WhatsApp para afinarla con lo que una calculadora no ve: luz, vistas, distribución, comunidad…'+(r.tenant?' Incluye el efecto del inquilino actual en el valor.':'')+'</p>'+
+      '<div class="acts2"><a class="btn wa" href="'+escV(waV('Hola, acabo de valorar mi propiedad en HabiClic ('+r.distrito+', '+r.m2+' m²). La estimación fue '+rangeTxt(r)+'. ¿Lo vemos?'))+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>Hablar ahora por WhatsApp</a>'+
+      '<a class="btn ghost" href="'+escV(waV('Hola, acabo de valorar mi propiedad en HabiClic ('+r.distrito+', '+r.m2+' m²) y me gustaría agendar la visita gratuita.'))+'" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Agendar visita gratuita</a></div>'+
+      '<div class="src">Precios de referencia de mercado por distrito · '+DATA_DATE+'</div>';
+  }
+  function showResult(r){
+    lastResult = r;
+    $v('valHead').hidden = true; $v('valNav').hidden = true; secs.forEach(function(s){ s.classList.remove('on'); });
+    renderResult(r); $v('vRes').hidden = false; dlg.scrollTop = 0;
+  }
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!v1()){ setStep(1); return failV(); }
+    if(!v2()){ setStep(2); return failV(); }
+    if(!v3()) return failV();
+    var r = estimate(), other = $v('vDistrito').value==='otra';
+    var btn = $v('vSend'); btn.disabled = true; msg.className='lmsg'; msg.textContent='Calculando…';
+    var fd = new FormData(f);
+    fd.set('distrito', other ? 'Fuera de Barcelona ciudad' : r.distrito);
+    var ex = [].map.call(f.querySelectorAll('[data-extra]:checked'),function(i){return i.value;}).join(', ');
+    if(ex) fd.set('extras', ex);
+    if(r){
+      fd.set('estimacion', eurV(r.min)+' – '+eurV(r.max)+(r.rent?' /mes':''));
+      fd.set('estimacion_central', eurV(r.mid)+(r.rent?' /mes':''));
+      fd.set('precio_zona_ajustado_m2', r.rent ? r.eurM2.toFixed(1)+' €/m²/mes' : Math.round(r.eurM2)+' €/m²');
+    } else {
+      fd.set('estimacion', 'Sin estimación automática (fuera de Barcelona): valorar a mano');
+    }
+    Array.from(fd.keys()).forEach(function(k){ if(fd.get(k)==='') fd.delete(k); });
+    fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:fd})
+      .then(function(res){ return res.json(); })
+      .then(function(j){
+        if(!j.success) throw 0;
+        if(window.fbTrack) fbTrack('generate_lead',{form:'valora', operacion:fd.get('operacion')});
+        showResult(other ? {other:true} : r);
+      })
+      .catch(function(){ msg.className='lmsg err'; msg.textContent='No se pudo enviar. Inténtalo de nuevo o escríbeme por WhatsApp.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  function resetVal(){
+    f.reset(); lastResult = null;
+    $v('vPlanta').innerHTML = ''; $v('vAsc').innerHTML = ''; ['vYear','vLic','vCalle','vHumo','vTerrL'].forEach(function(id){ $v(id).innerHTML=''; }); $v('estadoChips').innerHTML = ''; $v('extrasChips').innerHTML = '';
+    f.querySelectorAll('.fld.bad').forEach(function(w){ w.classList.remove('bad'); var e=w.querySelector('.ferr'); if(e) e.textContent=''; });
+    buildSelects();
+    $v('vRes').hidden = true; $v('vRes').innerHTML=''; $v('valHead').hidden = false; $v('valNav').hidden = false;
+    syncType(); syncOcc();
+    setStep(1);
+  }
+  document.querySelectorAll('[data-valora]').forEach(function(b){
+    b.addEventListener('click',function(){
+      resetVal(); dlg.showModal();
+      if(window.fbTrack) fbTrack('open_valora');
+    });
+  });
+  dlg.querySelector('[data-vclose]').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 })();
 </script>
 <script src="site.js" defer></script>
