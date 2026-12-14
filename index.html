@@ -45,6 +45,29 @@
   /* Logo HabiClic (texto real, no imagen) — mismo patrón mayúscula grande + versalitas
      y mismo rojo que el logo de CulturClic, para la cabecera y el pie de página. */
   .habiclic-logo{font-family:'Fredoka',sans-serif;font-weight:600;color:#E2231A;white-space:nowrap;line-height:1;display:inline-flex;align-items:baseline;}
+
+  /* ===== Pantalla de acceso con código (gate) =====
+     Cuelga de <body>, cubre toda la pantalla con z-index muy alto (por
+     encima de diálogos, overlays y mapa), y solo se oculta cuando el
+     código introducido coincide con uno de ACCESS_CODES (ver script más
+     abajo). Si ya se validó antes en este navegador, queda recordado en
+     localStorage y no vuelve a pedirse. */
+  #mapGate{position:fixed;inset:0;z-index:99999;background:var(--black);display:flex;align-items:center;justify-content:center;padding:24px;}
+  #mapGate.hidden{display:none;}
+  .gate-card{width:100%;max-width:420px;background:var(--black-2);border:1px solid var(--line);border-radius:20px;padding:32px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);}
+  .gate-card .habiclic-logo{font-size:28px;display:flex;justify-content:center;margin-bottom:18px;}
+  .gate-card h2{font-size:20px;margin:0 0 8px;}
+  .gate-card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 20px;}
+  .gate-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--wa);color:#fff;border:none;border-radius:12px;padding:13px 16px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;}
+  .gate-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:18px 0;}
+  .gate-divider::before,.gate-divider::after{content:'';flex:1;height:1px;background:var(--line);}
+  .gate-form{display:flex;gap:8px;}
+  #gateCode{flex:1;min-width:0;background:var(--black-3);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--white);font-size:15px;letter-spacing:.04em;text-align:center;text-transform:uppercase;}
+  #gateCode:focus{outline:none;border-color:var(--red);}
+  .gate-submit{background:var(--red);color:#fff;border:none;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer;}
+  .gate-error{color:var(--red);font-size:13px;margin:12px 0 0;min-height:16px;}
+  .gate-card.shake{animation:gateShake .4s;}
+  @keyframes gateShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-6px);}80%{transform:translateX(6px);}}
   .habiclic-logo .big{font-size:32px;letter-spacing:-0.5px;}
   .habiclic-logo .small{font-size:18px;letter-spacing:0.8px;}
   .habiclic-logo .big.c{margin-left:1px;}
@@ -864,6 +887,73 @@
 </style>
 </head>
 <body>
+<div id="mapGate">
+  <div class="gate-card" id="gateCard">
+    <span class="habiclic-logo"><span class="big">H</span><span class="small">ABI</span><span class="big c">C</span><span class="small">LIC</span></span>
+    <h2>Acceso al mapa de propiedades</h2>
+    <p>Este mapa es solo para mis clientes. Pídeme el código de acceso por WhatsApp y te lo paso al momento.</p>
+    <a class="gate-wa" id="gateWa" href="#" target="_blank" rel="noopener">💬 Pedir código por WhatsApp</a>
+    <div class="gate-divider">ya tengo un código</div>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="text" id="gateCode" placeholder="CÓDIGO" maxlength="20" aria-label="Código de acceso" required>
+      <button type="submit" class="gate-submit">Entrar</button>
+    </form>
+    <p class="gate-error" id="gateError"></p>
+  </div>
+</div>
+<script>
+(function(){
+  // Códigos válidos para entrar al mapa. Edita esta lista para cambiar
+  // o añadir códigos (no distingue mayúsculas/minúsculas ni espacios).
+  var ACCESS_CODES = ['HABICLIC2026'];
+  var STORAGE_KEY = 'habiclic_map_access';
+  var WA_NUMBER = '34672907381';
+  var WA_TEXT = 'Hola, quiero el código de acceso al mapa de HabiClic';
+
+  var gate = document.getElementById('mapGate');
+  var card = document.getElementById('gateCard');
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('gateCode');
+  var error = document.getElementById('gateError');
+  var waLink = document.getElementById('gateWa');
+
+  waLink.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT);
+
+  function normalize(s){ return (s || '').trim().toUpperCase().replace(/\s+/g,''); }
+
+  try{
+    if (localStorage.getItem(STORAGE_KEY) === 'granted') {
+      gate.classList.add('hidden');
+    }
+  }catch(e){}
+
+  if (!gate.classList.contains('hidden')) {
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ input.focus(); }, 50);
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var code = normalize(input.value);
+    var ok = false;
+    for (var i = 0; i < ACCESS_CODES.length; i++) {
+      if (normalize(ACCESS_CODES[i]) === code) { ok = true; break; }
+    }
+    if (ok) {
+      try{ localStorage.setItem(STORAGE_KEY, 'granted'); }catch(e){}
+      gate.classList.add('hidden');
+      document.body.style.overflow = '';
+    } else {
+      error.textContent = 'Código incorrecto. Pídemelo por WhatsApp si no lo tienes.';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      input.value = '';
+      input.focus();
+    }
+  });
+})();
+</script>
 <div id="demoBar" class="demo" hidden>MODO DEMO — datos de ejemplo. Configura <b>API_URL</b> en index.html para mostrar tus propiedades en venta reales.</div>
 <header>
   <div class="wrap top">
