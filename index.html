@@ -496,30 +496,49 @@
   .plano-overlay-facts .f{font-size:13.5px;}
   @media(max-width:640px){.plano-overlay-card{padding:14px 14px 4px;}}
   /* Botón flotante de ayuda + guía "¿Cómo leer este mapa?" -- a petición de
-     Fer (20 dic 2026): ligero, discreto, en la esquina, y que se note que es
-     opcional (no estorba a quien ya sabe usar el mapa). */
-  .help-fab{position:fixed;right:18px;bottom:18px;z-index:2200;width:42px;height:42px;border-radius:50%;background:rgba(23,24,26,.88);border:1.5px solid rgba(255,255,255,.2);color:var(--white);font:800 17px/1 'Montserrat',sans-serif;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),border-color .2s,background .2s;}
-  .help-fab:hover{transform:scale(1.08);border-color:rgba(226,35,26,.6);background:rgba(23,24,26,.97);}
+     Fer (20 dic 2026), rediseñada la misma noche porque la primera versión
+     "quedaba aburrida": ahora con más color, iconos en chips con degradado,
+     los botones y badges REALES del mapa (no inventados) y pines en
+     miniatura de verdad en vez de simples círculos planos. */
+  .help-fab{position:fixed;right:18px;bottom:18px;z-index:2200;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#1c1e22,#0c0d0f);border:1.5px solid rgba(255,255,255,.14);cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.65),0 0 0 1px rgba(226,35,26,.15);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),box-shadow .2s;animation:helpFabPulse 2.6s ease-in-out infinite;}
+  .help-fab span{font:800 20px/1 'Montserrat',sans-serif;background:linear-gradient(135deg,#f5cf5c,#e2231a);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .help-fab:hover{transform:scale(1.1) rotate(-4deg);box-shadow:0 16px 36px -6px rgba(0,0,0,.7),0 0 0 1px rgba(226,35,26,.4);animation-play-state:paused;}
+  @keyframes helpFabPulse{0%,100%{box-shadow:0 12px 30px -8px rgba(0,0,0,.65),0 0 0 1px rgba(226,35,26,.15);}50%{box-shadow:0 12px 30px -8px rgba(0,0,0,.65),0 0 0 6px rgba(226,35,26,.14);}}
   .help-overlay{display:none;position:fixed;inset:0;z-index:5000;background:rgba(6,10,20,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
-  .help-overlay.open{display:flex;}
-  .help-overlay-card{position:relative;max-width:min(460px,94vw);width:100%;max-height:86vh;overflow-y:auto;background:#15171b;border:1px solid var(--line);border-radius:16px;padding:26px 22px 20px;box-shadow:0 30px 70px rgba(0,0,0,.55);}
+  .help-overlay.open{display:flex;animation:dIn .25s var(--ease);}
+  .help-overlay-card{position:relative;max-width:min(480px,94vw);width:100%;max-height:88vh;overflow-y:auto;background:linear-gradient(175deg,#1a1c20,#101114 55%);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+  .help-overlay-card::before{content:'';display:block;position:sticky;top:-28px;margin:-28px -24px 0;height:4px;background:linear-gradient(90deg,#e2231a,#f5cf5c 50%,#5b8dff);border-radius:18px 18px 0 0;}
   /* OJO: el padre tiene overflow-y:auto (para que el contenido haga scroll si
      no cabe), así que el botón de cerrar no puede sobresalir con un offset
      negativo (se recortaría) -- va dentro, en la esquina. */
-  .help-overlay-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--white);font-size:14px;cursor:pointer;z-index:1;}
-  .help-overlay-close:hover{background:rgba(255,255,255,.18);}
-  .help-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px;color:var(--white);margin:0 0 18px;padding-right:38px;}
-  .help-sec{margin-bottom:18px;}
-  .help-sec:last-child{margin-bottom:0;}
-  .help-sec-title{display:flex;align-items:center;gap:7px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;color:var(--white);margin-bottom:8px;text-transform:uppercase;letter-spacing:.02em;}
-  .help-sec-title svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
-  .help-sec p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;}
-  .help-pins{display:flex;flex-direction:column;gap:9px;}
-  .help-pin-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);line-height:1.4;}
-  .help-dot{width:15px;height:15px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.08);}
-  .help-facts{display:flex;flex-direction:column;gap:9px;}
-  .help-fact{font-size:13px;color:var(--muted);line-height:1.4;}
-  @media(max-width:480px){.help-fab{right:12px;bottom:12px;width:38px;height:38px;font-size:15px;}.help-overlay-card{padding:22px 16px 16px;}}
+  .help-overlay-close{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--white);font-size:14px;cursor:pointer;z-index:2;transition:background .2s,transform .2s;}
+  .help-overlay-close:hover{background:rgba(255,255,255,.18);transform:rotate(90deg);}
+  .help-hero{display:flex;align-items:center;gap:14px;margin:4px 0 22px;padding-right:30px;}
+  .help-hero-emoji{font-size:34px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));}
+  .help-kicker{font:800 10.5px/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#f5cf5c,#e2231a);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:5px;}
+  .help-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;color:var(--white);margin:0;}
+  .help-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);margin:20px 0;}
+  .help-sec-title{display:flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px;color:var(--white);margin-bottom:12px;text-transform:uppercase;letter-spacing:.03em;}
+  .help-ic{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px;box-shadow:0 6px 16px -5px rgba(0,0,0,.5);}
+  .help-ic svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .help-ic-red{background:linear-gradient(135deg,#ff6b4a,#e2231a);}
+  .help-ic-gold{background:linear-gradient(135deg,#f5cf5c,#c9962b);}
+  .help-ic-purple{background:linear-gradient(135deg,#c084fc,#7e22ce);}
+  .help-ic-green{background:linear-gradient(135deg,#34d399,#059669);}
+  .help-sec p{font-size:13px;line-height:1.6;color:var(--muted);margin:10px 0 0;}
+  .help-demo-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+  .help-demo-row .op-btn{padding:9px 18px;font-size:12.5px;}
+  .help-demo-row .sub-btn{height:34px;font-size:10px;}
+  .help-pin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .help-pin-card{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 10px 12px;font:700 12px/1.3 'Inter',sans-serif;color:var(--white);}
+  .help-pin-card-wide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;}
+  .help-pin-card small{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px;}
+  .help-pin-card-wide small{display:inline;margin:0 0 0 4px;}
+  .help-mini-pin{width:26px;height:32px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));}
+  .help-mini-pin svg{width:100%;height:100%;}
+  .help-badges{display:flex;flex-wrap:wrap;gap:8px;}
+  .help-ribbon-static{position:static;display:inline-flex;}
+  @media(max-width:480px){.help-fab{right:12px;bottom:12px;width:44px;height:44px;}.help-fab span{font-size:17px;}.help-overlay-card{padding:24px 16px 18px;}.help-hero-emoji{font-size:28px;}.help-title{font-size:17px;}}
   /* Datos del alquiler de vivienda: última renta, rango, índice de referencia */
   .detail .alq-vivienda{margin:12px 0 0;padding:12px 14px;background:var(--black-3);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:8px;}
   .detail .alq-vivienda .alq-line{font-size:13px;color:var(--white);}
@@ -1746,41 +1765,64 @@
     <div class="facts plano-overlay-facts" id="planoOverlayFacts"></div>
   </div>
 </div>
-<!-- Botón flotante de ayuda ("?"): abre una guía ligera de cómo leer el
-     mapa (filtros, colores de los pines, cómo se leen los iconos y los
-     vídeos de abajo) -- a petición de Fer (20 dic 2026). -->
-<button type="button" class="help-fab" id="helpFab" aria-label="Ver ayuda: cómo leer este mapa">?</button>
+<!-- Botón flotante de ayuda ("?"): abre una guía de cómo leer el mapa
+     (filtros, colores de los pines, cómo se leen los iconos y los vídeos de
+     abajo) -- a petición de Fer (20 dic 2026). Rediseñada (misma fecha) con
+     más fuerza visual: iconos en chips de color, los botones reales de
+     filtro, los badges reales (finca/bajada/nuevo/off market) y pines en
+     miniatura en vez de simples círculos planos -- "que no quede aburrido". -->
+<button type="button" class="help-fab" id="helpFab" aria-label="Ver ayuda: cómo leer este mapa"><span>?</span></button>
 <div class="help-overlay" id="helpOverlay">
   <div class="help-overlay-card" id="helpOverlayCard">
     <button type="button" class="help-overlay-close" data-helpclose aria-label="Cerrar">✕</button>
-    <h3 class="help-title">🗺️ ¿Cómo leer este mapa?</h3>
 
-    <div class="help-sec">
-      <div class="help-sec-title"><svg class="ic"><use href="#i-home"/></svg><svg class="ic"><use href="#i-key"/></svg>Filtros</div>
-      <p>Arriba del mapa puedes activar o desactivar Compra, Alquiler, Piso y Local para ver solo lo que buscas.</p>
+    <div class="help-hero">
+      <span class="help-hero-emoji">🗺️</span>
+      <div><div class="help-kicker">Guía rápida</div><h3 class="help-title">¿Cómo leer este mapa?</h3></div>
     </div>
 
     <div class="help-sec">
-      <div class="help-sec-title">🎨 Colores de los pines</div>
-      <div class="help-pins">
-        <div class="help-pin-row"><span class="help-dot" style="background:#e2231a"></span>Rojo = en venta</div>
-        <div class="help-pin-row"><span class="help-dot" style="background:#5b8dff"></span>Azul = en alquiler</div>
-        <div class="help-pin-row"><span class="help-dot" style="background:#a855f7"></span>Morado = Off Market (fuera de mercado), tanto en venta como en alquiler</div>
+      <div class="help-sec-title"><span class="help-ic help-ic-red"><svg class="ic"><use href="#i-home"/></svg></span>Filtros</div>
+      <div class="help-demo-row">
+        <button type="button" class="op-btn active" tabindex="-1"><svg class="ic op-ic"><use href="#i-home"/></svg>Compra</button>
+        <button type="button" class="op-btn op-alquiler" tabindex="-1">🔑 Alquiler</button>
+      </div>
+      <div class="help-demo-row">
+        <button type="button" class="sub-btn active" tabindex="-1"><svg class="ic"><use href="#i-piso"/></svg>Piso</button>
+        <button type="button" class="sub-btn sub-local" tabindex="-1"><svg class="ic"><use href="#i-shop"/></svg>Local</button>
+      </div>
+      <p>Actívalos o desactívalos para ver solo lo que buscas — nunca se quedan los dos apagados a la vez.</p>
+    </div>
+
+    <div class="help-divider"></div>
+
+    <div class="help-sec">
+      <div class="help-sec-title"><span class="help-ic help-ic-gold">🎨</span>Colores de los pines</div>
+      <div class="help-pin-grid">
+        <div class="help-pin-card"><span class="help-mini-pin" style="--c:#e2231a"><svg viewBox="0 0 34 42"><path d="M17 1C8.7 1 2 7.6 2 15.8 2 26.6 17 41 17 41s15-14.4 15-25.2C32 7.6 25.3 1 17 1z" fill="#17181a" stroke="var(--c)" stroke-width="2.6"/><circle cx="17" cy="16" r="6" fill="var(--c)"/></svg></span>En venta</div>
+        <div class="help-pin-card"><span class="help-mini-pin" style="--c:#5b8dff"><svg viewBox="0 0 34 42"><path d="M17 1C8.7 1 2 7.6 2 15.8 2 26.6 17 41 17 41s15-14.4 15-25.2C32 7.6 25.3 1 17 1z" fill="#17181a" stroke="var(--c)" stroke-width="2.6"/><circle cx="17" cy="16" r="6" fill="var(--c)"/></svg></span>En alquiler</div>
+        <div class="help-pin-card help-pin-card-wide"><span class="help-mini-pin" style="--c:#a855f7"><svg viewBox="0 0 34 42"><path d="M17 1C8.7 1 2 7.6 2 15.8 2 26.6 17 41 17 41s15-14.4 15-25.2C32 7.6 25.3 1 17 1z" fill="#17181a" stroke="var(--c)" stroke-width="2.6"/><circle cx="17" cy="16" r="6" fill="var(--c)"/></svg></span>Off Market<small>venta o alquiler</small></div>
       </div>
     </div>
 
-    <div class="help-sec">
-      <div class="help-sec-title">📌 Cómo leer un pin</div>
-      <div class="help-facts">
-        <span class="help-fact">👑 Finca Regia — destacado</span>
-        <span class="help-fact">↓ Bajada de precio</span>
-        <span class="help-fact">🆕 NUEVO — publicado hace menos de 2 semanas</span>
-        <span class="help-fact">🔒 Reservado u Off Market</span>
-      </div>
-    </div>
+    <div class="help-divider"></div>
 
     <div class="help-sec">
-      <div class="help-sec-title">🎬 Los vídeos de abajo</div>
+      <div class="help-sec-title"><span class="help-ic help-ic-purple">📌</span>Cómo leer un pin</div>
+      <div class="help-badges">
+        <span class="finca-badge">👑 Finca Regia</span>
+        <span class="bajada-badge">↓ Bajada de precio</span>
+        <span class="nuevo-badge">🆕 NUEVO</span>
+        <span class="offmarket-badge">🔒 Off Market</span>
+        <span class="ribbon help-ribbon-static">RESERVADO</span>
+      </div>
+      <p>Se ven directamente en el pin y en la ficha — no hace falta hacer clic para saber si una propiedad está destacada, ha bajado de precio, es nueva o está reservada.</p>
+    </div>
+
+    <div class="help-divider"></div>
+
+    <div class="help-sec">
+      <div class="help-sec-title"><span class="help-ic help-ic-green">🎬</span>Los vídeos de abajo</div>
       <p>Debajo del mapa hay un vídeo corto de cada propiedad. Desliza con el dedo o el ratón para ver más, y toca uno para verlo en grande.</p>
     </div>
   </div>
