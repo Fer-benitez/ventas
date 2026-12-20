@@ -805,6 +805,7 @@
   .reel-op-tag.alquiler{color:#8fb4ff;border-color:rgba(91,141,255,.45);}
   .reel-op-tag.venta{color:#ffcf7a;border-color:rgba(245,148,31,.5);}
   .reel-offmarket-tag{position:absolute;top:52px;left:56px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:rgba(10,14,24,.78);backdrop-filter:blur(3px);color:#d8b4fe;border:1px solid rgba(192,132,252,.5);font:800 10.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);pointer-events:none;}
+  .reel-reservado-tag{position:absolute;left:56px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:var(--ink-2);backdrop-filter:blur(3px);color:#ffd9c0;border:1px solid rgba(255,217,192,.35);font:800 10.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);pointer-events:none;}
   /* Capa inferior, pegada al vídeo (no debajo de él): datos de la propiedad
      y botón "Ver ficha" sobre una franja oscura degradada, igual que las
      leyendas de un reel real. */
@@ -2692,6 +2693,14 @@
           offTag.className = 'reel-offmarket-tag';
           offTag.innerHTML = '🔒 OFF MARKET';
           d.appendChild(offTag);
+        }
+
+        if(p.reservado){
+          var resTag = document.createElement('span');
+          resTag.className = 'reel-reservado-tag';
+          resTag.style.top = p.offMarket ? '90px' : '52px';
+          resTag.innerHTML = '🔒 ' + esc(tr('Reservada'));
+          d.appendChild(resTag);
         }
 
         var muteBtn = document.createElement('button');
