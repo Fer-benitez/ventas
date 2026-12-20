@@ -169,8 +169,12 @@
   .filters select{background:transparent;color:var(--white);border:0;padding:0;font:700 13.5px/1 'Inter',sans-serif;max-width:170px;cursor:pointer;transition:none;}
   .filters select:focus{outline:none;}
   .filters .clear{height:44px;border-radius:999px;align-self:center;}
-  .btn.clear.lit{background:linear-gradient(115deg,#6b430e 0%,#9c6a1c 40%,#e8a339 70%,#f4c469 100%);background-size:180% 100%;border-color:#c98a2a;color:var(--black);font-weight:800;box-shadow:0 10px 26px -10px rgba(140,95,20,.55);animation:fClearPulse 1.8s ease-in-out infinite;}
-  @keyframes fClearPulse{0%,100%{box-shadow:0 10px 26px -10px rgba(140,95,20,.55);}50%{box-shadow:0 14px 34px -8px rgba(232,163,57,.9);}}
+  /* Por defecto, dorado con texto negro; cuando hay un filtro activo (.lit),
+     se invierte a negro con texto blanco -- a petición de Fer (20 dic 2026). */
+  .btn.clear{background:linear-gradient(115deg,#6b430e 0%,#9c6a1c 40%,#e8a339 70%,#f4c469 100%);background-size:180% 100%;border-color:#c98a2a;color:var(--black);font-weight:800;box-shadow:0 10px 26px -10px rgba(140,95,20,.45);transition:background-position .5s var(--ease),transform .2s var(--ease),box-shadow .2s;}
+  .btn.clear:hover{background-position:100% 0;}
+  .btn.clear.lit{background:var(--black);background-size:auto;border-color:#2a2b2f;color:var(--white);font-weight:800;box-shadow:0 10px 26px -10px rgba(0,0,0,.6);animation:fClearPulse 1.8s ease-in-out infinite;}
+  @keyframes fClearPulse{0%,100%{box-shadow:0 10px 26px -10px rgba(0,0,0,.6);}50%{box-shadow:0 14px 34px -8px rgba(255,255,255,.4);}}
   /* En móvil, Zona/Precio máx./Habitaciones/Limpiar en rejilla 2×2 en vez de
      apiladas una debajo de otra con distinto ancho cada una (quedaba
      descompensado: una pastilla ocupaba casi toda la fila y la siguiente
@@ -294,9 +298,9 @@
     #detail.open:not(.fs) ~ .navarrow.prev{left:calc(min(380px,92vw) + 14px);}
   }
   @media(max-width:640px){.navarrow{top:calc(max(46vh,340px)/2);width:44px;height:44px}.navarrow svg{width:19px;height:19px}.navarrow.prev{left:10px}.navarrow.next{right:10px}.mapwrap.has-detail .navarrow.prev{left:10px}}
-  .map-restore-float{position:fixed;top:14px;left:calc(min(380px,92vw) + 14px);z-index:2600;background:var(--black);border-color:rgba(255,255,255,.3);box-shadow:0 10px 26px -10px rgba(0,0,0,.6);}
-  .map-restore-float:hover{background:#242528;}
-  .map-restore-float.lit:hover{background:#ef4444;}
+  .map-restore-float{position:fixed;top:14px;left:calc(min(380px,92vw) + 14px);z-index:2600;box-shadow:0 10px 26px -10px rgba(0,0,0,.6);}
+  .map-restore-float.lit{border-color:rgba(255,255,255,.3);}
+  .map-restore-float.lit:hover{background:#ef4444;color:var(--white);}
   @media(max-width:640px){.map-restore-float{top:10px;left:10px;padding:9px 16px;font-size:12.5px;}}
   .mapwrap{position:relative;margin-top:6px;}
   .mapwrap #map{margin-top:0;}
