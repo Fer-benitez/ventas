@@ -495,6 +495,31 @@
   .plano-overlay-facts:empty{display:none;}
   .plano-overlay-facts .f{font-size:13.5px;}
   @media(max-width:640px){.plano-overlay-card{padding:14px 14px 4px;}}
+  /* Botón flotante de ayuda + guía "¿Cómo leer este mapa?" -- a petición de
+     Fer (20 dic 2026): ligero, discreto, en la esquina, y que se note que es
+     opcional (no estorba a quien ya sabe usar el mapa). */
+  .help-fab{position:fixed;right:18px;bottom:18px;z-index:2200;width:42px;height:42px;border-radius:50%;background:rgba(23,24,26,.88);border:1.5px solid rgba(255,255,255,.2);color:var(--white);font:800 17px/1 'Montserrat',sans-serif;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),border-color .2s,background .2s;}
+  .help-fab:hover{transform:scale(1.08);border-color:rgba(226,35,26,.6);background:rgba(23,24,26,.97);}
+  .help-overlay{display:none;position:fixed;inset:0;z-index:5000;background:rgba(6,10,20,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
+  .help-overlay.open{display:flex;}
+  .help-overlay-card{position:relative;max-width:min(460px,94vw);width:100%;max-height:86vh;overflow-y:auto;background:#15171b;border:1px solid var(--line);border-radius:16px;padding:26px 22px 20px;box-shadow:0 30px 70px rgba(0,0,0,.55);}
+  /* OJO: el padre tiene overflow-y:auto (para que el contenido haga scroll si
+     no cabe), así que el botón de cerrar no puede sobresalir con un offset
+     negativo (se recortaría) -- va dentro, en la esquina. */
+  .help-overlay-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--white);font-size:14px;cursor:pointer;z-index:1;}
+  .help-overlay-close:hover{background:rgba(255,255,255,.18);}
+  .help-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px;color:var(--white);margin:0 0 18px;padding-right:38px;}
+  .help-sec{margin-bottom:18px;}
+  .help-sec:last-child{margin-bottom:0;}
+  .help-sec-title{display:flex;align-items:center;gap:7px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.5px;color:var(--white);margin-bottom:8px;text-transform:uppercase;letter-spacing:.02em;}
+  .help-sec-title svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+  .help-sec p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;}
+  .help-pins{display:flex;flex-direction:column;gap:9px;}
+  .help-pin-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);line-height:1.4;}
+  .help-dot{width:15px;height:15px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.08);}
+  .help-facts{display:flex;flex-direction:column;gap:9px;}
+  .help-fact{font-size:13px;color:var(--muted);line-height:1.4;}
+  @media(max-width:480px){.help-fab{right:12px;bottom:12px;width:38px;height:38px;font-size:15px;}.help-overlay-card{padding:22px 16px 16px;}}
   /* Datos del alquiler de vivienda: última renta, rango, índice de referencia */
   .detail .alq-vivienda{margin:12px 0 0;padding:12px 14px;background:var(--black-3);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:8px;}
   .detail .alq-vivienda .alq-line{font-size:13px;color:var(--white);}
@@ -1721,6 +1746,45 @@
     <div class="facts plano-overlay-facts" id="planoOverlayFacts"></div>
   </div>
 </div>
+<!-- Botón flotante de ayuda ("?"): abre una guía ligera de cómo leer el
+     mapa (filtros, colores de los pines, cómo se leen los iconos y los
+     vídeos de abajo) -- a petición de Fer (20 dic 2026). -->
+<button type="button" class="help-fab" id="helpFab" aria-label="Ver ayuda: cómo leer este mapa">?</button>
+<div class="help-overlay" id="helpOverlay">
+  <div class="help-overlay-card" id="helpOverlayCard">
+    <button type="button" class="help-overlay-close" data-helpclose aria-label="Cerrar">✕</button>
+    <h3 class="help-title">🗺️ ¿Cómo leer este mapa?</h3>
+
+    <div class="help-sec">
+      <div class="help-sec-title"><svg class="ic"><use href="#i-home"/></svg><svg class="ic"><use href="#i-key"/></svg>Filtros</div>
+      <p>Arriba del mapa puedes activar o desactivar Compra, Alquiler, Piso y Local para ver solo lo que buscas.</p>
+    </div>
+
+    <div class="help-sec">
+      <div class="help-sec-title">🎨 Colores de los pines</div>
+      <div class="help-pins">
+        <div class="help-pin-row"><span class="help-dot" style="background:#e2231a"></span>Rojo = en venta</div>
+        <div class="help-pin-row"><span class="help-dot" style="background:#5b8dff"></span>Azul = en alquiler</div>
+        <div class="help-pin-row"><span class="help-dot" style="background:#a855f7"></span>Morado = Off Market (fuera de mercado), tanto en venta como en alquiler</div>
+      </div>
+    </div>
+
+    <div class="help-sec">
+      <div class="help-sec-title">📌 Cómo leer un pin</div>
+      <div class="help-facts">
+        <span class="help-fact">👑 Finca Regia — destacado</span>
+        <span class="help-fact">↓ Bajada de precio</span>
+        <span class="help-fact">🆕 NUEVO — publicado hace menos de 2 semanas</span>
+        <span class="help-fact">🔒 Reservado u Off Market</span>
+      </div>
+    </div>
+
+    <div class="help-sec">
+      <div class="help-sec-title">🎬 Los vídeos de abajo</div>
+      <p>Debajo del mapa hay un vídeo corto de cada propiedad. Desliza con el dedo o el ratón para ver más, y toca uno para verlo en grande.</p>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="i18n.js"></script>
@@ -2600,6 +2664,7 @@
   relabelStatic();
   $('copyAll').addEventListener('click',function(){ share(tr('Mira las propiedades en venta disponibles ahora en Barcelona:'),base); });
   $('retry').addEventListener('click',load);
+  $('helpFab').addEventListener('click',function(){ $('helpOverlay').classList.add('open'); });
   ['fZona','fPrecio','fHab'].forEach(function(id){ $(id).addEventListener('change',applyFilters); });
   $('fClear').addEventListener('click',function(){
     $('fZona').value='';$('fPrecio').value='';$('fHab').value='';
@@ -2663,6 +2728,8 @@
     if(e.target.closest && e.target.closest('[data-videoclose]')){ cerrarVideoOverlay(); return; }
     if(e.target.classList && e.target.classList.contains('video-overlay')){ cerrarVideoOverlay(); return; }
     if(e.target.classList && e.target.classList.contains('plano-overlay')){ cerrarPlanoOverlay(); return; }
+    if(e.target.closest && e.target.closest('[data-helpclose]')){ $('helpOverlay').classList.remove('open'); return; }
+    if(e.target.classList && e.target.classList.contains('help-overlay')){ $('helpOverlay').classList.remove('open'); return; }
     var b = e.target.closest && e.target.closest('[data-share]'); if(!b) return;
     var p = all.filter(function(x){return x.id===b.dataset.share;})[0]; if(!p) return;
     share(tr('Propiedad en venta en ')+p.zona+(p.precio!=null?' · '+eur(p.precio):''), piso(p.id));
@@ -2675,7 +2742,7 @@
       else if(e.key==='ArrowRight') lbNav(1);
       return;
     }
-    if(e.key==='Escape'){ var openOv = document.querySelector('.cee-overlay.open'); if(openOv) openOv.classList.remove('open'); var openVOv = document.querySelector('.video-overlay.open'); if(openVOv) cerrarVideoOverlay(); var openPOv = document.querySelector('.plano-overlay.open'); if(openPOv) cerrarPlanoOverlay(); }
+    if(e.key==='Escape'){ var openOv = document.querySelector('.cee-overlay.open'); if(openOv) openOv.classList.remove('open'); var openVOv = document.querySelector('.video-overlay.open'); if(openVOv) cerrarVideoOverlay(); var openPOv = document.querySelector('.plano-overlay.open'); if(openPOv) cerrarPlanoOverlay(); var openHOv = document.querySelector('.help-overlay.open'); if(openHOv) openHOv.classList.remove('open'); }
     if((e.key==='Enter'||e.key===' ') && e.target.closest && e.target.closest('[data-lightbox]')){
       e.preventDefault();
       try{ openLightbox(JSON.parse(e.target.closest('[data-lightbox]').getAttribute('data-lightbox')),0); }catch(err){}
