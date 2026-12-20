@@ -1000,11 +1000,11 @@
 
   <div class="op-filters" id="opFilters" hidden>
     <button type="button" class="op-btn op-venta active" id="opVenta" data-op="Venta"><svg class="ic op-ic"><use href="#i-home"/></svg>Compra</button>
-    <button type="button" class="op-btn op-alquiler active" id="opAlquiler" data-op="Alquiler">🔑 Alquiler</button>
+    <button type="button" class="op-btn op-alquiler" id="opAlquiler" data-op="Alquiler">🔑 Alquiler</button>
     <span class="op-divider" id="opDivider" aria-hidden="true" hidden></span>
     <div class="sub-filters" id="subFilters" hidden>
       <button type="button" class="sub-btn active" id="subVivienda" data-subtipo="Vivienda" title="Piso" aria-label="Piso"><svg class="ic"><use href="#i-piso"/></svg>Piso</button>
-      <button type="button" class="sub-btn sub-local active" id="subLocal" data-subtipo="Local" title="Local" aria-label="Local"><svg class="ic"><use href="#i-shop"/></svg>Local</button>
+      <button type="button" class="sub-btn sub-local" id="subLocal" data-subtipo="Local" title="Local" aria-label="Local"><svg class="ic"><use href="#i-shop"/></svg>Local</button>
     </div>
     <button type="button" class="finca-btn" id="fincaBtn" data-finca="1" title="Finca Regia" aria-label="Filtrar solo Finca Regia" aria-pressed="false">👑 Finca Regia</button>
   </div>
@@ -1617,10 +1617,10 @@
     </div>
     <div class="reel-filters" id="reelFilters" role="group" aria-label="Filtrar vídeos">
       <button type="button" class="rf-btn active" id="rfVenta" data-rf-op="Venta" title="Venta" aria-label="Venta"><svg class="ic"><use href="#i-home"/></svg></button>
-      <button type="button" class="rf-btn rf-alquiler active" id="rfAlquiler" data-rf-op="Alquiler" title="Alquiler" aria-label="Alquiler">🔑</button>
+      <button type="button" class="rf-btn rf-alquiler" id="rfAlquiler" data-rf-op="Alquiler" title="Alquiler" aria-label="Alquiler">🔑</button>
       <span class="rf-div" id="rfDivider" aria-hidden="true" hidden></span>
       <button type="button" class="rf-btn rf-label active" id="rfVivienda" data-rf-sub="Vivienda" title="Piso" aria-label="Piso" hidden><svg class="ic"><use href="#i-piso"/></svg>Piso</button>
-      <button type="button" class="rf-btn rf-label rf-local active" id="rfLocal" data-rf-sub="Local" title="Local" aria-label="Local" hidden><svg class="ic"><use href="#i-shop"/></svg>Local</button>
+      <button type="button" class="rf-btn rf-label rf-local" id="rfLocal" data-rf-sub="Local" title="Local" aria-label="Local" hidden><svg class="ic"><use href="#i-shop"/></svg>Local</button>
       <span class="rf-div" id="rfDivider2" aria-hidden="true"></span>
       <button type="button" class="rf-btn rf-label rf-finca" id="rfFinca" data-rf-finca="1" title="Finca Regia" aria-label="Filtrar solo Finca Regia" aria-pressed="false">👑 Finca Regia</button>
     </div>
@@ -1815,9 +1815,13 @@
   // Alquiler usa el mismo pin en azul, para distinguirlo de venta (dorado) de un vistazo.
   var PIN_ALQUILER = '<div class="pin"><svg viewBox="0 0 34 42"><path d="M17 1C8.7 1 2 7.6 2 15.8 2 26.6 17 41 17 41s15-14.4 15-25.2C32 7.6 25.3 1 17 1z" fill="#17181a" stroke="#5b8dff" stroke-width="2"/><circle cx="17" cy="16" r="6" fill="#5b8dff"/></svg></div>';
   // Qué sectores se muestran (Venta y/o Alquiler); ambos activos por defecto.
-  var opActivos = { Venta: true, Alquiler: true };
+  // Por defecto al entrar: solo Compra (Venta) activo, Alquiler desactivado
+  // -- a petición de Fer (20 dic 2026).
+  var opActivos = { Venta: true, Alquiler: false };
   // Vivienda/Local: segundo filtro, independiente del de Venta/Alquiler.
-  var subtipoActivos = { Vivienda: true, Local: true };
+  // Por defecto al entrar: solo Piso (Vivienda) activo, Local desactivado
+  // -- a petición de Fer (20 dic 2026).
+  var subtipoActivos = { Vivienda: true, Local: false };
   // Finca Regia: filtro único (no pareado), apagado = se ven todas.
   var fincaRegiaFiltro = false;
 
