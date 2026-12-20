@@ -481,6 +481,20 @@
     object-fit:cover;
   }
   .video-overlay-close{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;background:#fff;color:#111;border:none;font-size:15px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);}
+  /* Plano de la vivienda: mismo overlay compartido que el vídeo, pero
+     apaisado (los planos suelen ser más anchos que altos) y con una franja
+     de iconos debajo con m²/habitaciones/baños -- a petición de Fer
+     (20 dic 2026), pensado para que, con un plano hecho a medida para
+     HabiClic, quede "bonito" dentro de la ficha. */
+  .plano-overlay{display:none;position:fixed;inset:0;z-index:5000;background:rgba(6,10,20,.88);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;}
+  .plano-overlay.open{display:flex;}
+  .plano-overlay-card{position:relative;max-width:min(880px,94vw);width:100%;background:#15171b;border:1px solid var(--line);border-radius:16px;padding:16px 16px 6px;box-shadow:0 30px 70px rgba(0,0,0,.55);}
+  .plano-overlay-card img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:#fff;}
+  .plano-overlay-close{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;background:#fff;color:#111;border:none;font-size:15px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);z-index:1;}
+  .plano-overlay-facts{justify-content:center;margin:0;padding:14px 4px 4px;}
+  .plano-overlay-facts:empty{display:none;}
+  .plano-overlay-facts .f{font-size:13.5px;}
+  @media(max-width:640px){.plano-overlay-card{padding:14px 14px 4px;}}
   /* Datos del alquiler de vivienda: última renta, rango, índice de referencia */
   .detail .alq-vivienda{margin:12px 0 0;padding:12px 14px;background:var(--black-3);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:8px;}
   .detail .alq-vivienda .alq-line{font-size:13px;color:var(--white);}
@@ -1697,6 +1711,16 @@
     <video id="videoOverlayPlayer" controls playsinline></video>
   </div>
 </div>
+<!-- Plano de la vivienda: mismo patrón de overlay compartido que el vídeo y
+     el CEE -- a petición de Fer (20 dic 2026). Imagen a pantalla completa
+     con los datos (m², habitaciones, baños) debajo, cuando los haya. -->
+<div class="plano-overlay" id="planoOverlay">
+  <div class="plano-overlay-card" id="planoOverlayCard">
+    <button type="button" class="plano-overlay-close" data-planoclose aria-label="Cerrar">✕</button>
+    <img id="planoOverlayImg" src="" alt="Plano de la vivienda">
+    <div class="facts plano-overlay-facts" id="planoOverlayFacts"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="i18n.js"></script>
@@ -2071,6 +2095,29 @@
     v.load();
     $('videoOverlay').classList.remove('open');
   }
+  // Plano de la vivienda (imagen subida desde el panel, campo Plano): mismo
+  // patrón de botón que el del vídeo, pero abre una imagen a pantalla
+  // completa con los datos del plano (m², habitaciones, baños) debajo --
+  // a petición de Fer (20 dic 2026).
+  function planoBadgeHTML(p){
+    if(!p.plano) return '';
+    return '<button type="button" class="video-badge" data-planobadge="'+esc(p.id)+'" aria-label="'+esc(tr('Ver plano de la propiedad'))+'">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg>'+esc(tr('Planos'))+'</button>';
+  }
+  function abrirPlanoOverlay(p){
+    if(!p.plano) return;
+    $('planoOverlayImg').src = p.plano;
+    var facts = [];
+    if(p.planoM2!=null) facts.push(fact('i-ruler', p.planoM2+' m²'));
+    if(p.planoHabitaciones!=null) facts.push(fact('i-bed', p.planoHabitaciones+' '+tr('hab.')));
+    if(p.planoBanos!=null) facts.push(fact('i-bath', p.planoBanos+(p.planoBanos===1?' '+tr('baño'):' '+tr('baños'))));
+    $('planoOverlayFacts').innerHTML = facts.join('');
+    $('planoOverlay').classList.add('open');
+  }
+  function cerrarPlanoOverlay(){
+    $('planoOverlayImg').src = '';
+    $('planoOverlay').classList.remove('open');
+  }
   function alquilerViviendaHTML(p){
     // Datos del alquiler de vivienda (Incasòl): solo aplican cuando la propiedad
     // es de Alquiler y no es un Local, y solo se pintan los que estén rellenos.
@@ -2137,7 +2184,9 @@
   }
   function detailHTML(p){
     var fotos = (p.fotos&&p.fotos.length) ? p.fotos : (p.imagen?[p.imagen]:[]);
-    var vbadge = videoBadgeHTML(p);
+    // El botón de vídeo y el de planos van juntos, uno al lado del otro,
+    // tanto en la columna lateral (escritorio) como en la tarjeta compacta.
+    var vbadge = videoBadgeHTML(p) + planoBadgeHTML(p);
     var ICON_EXPAND = '<svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3"/></svg>';
     // Tarjeta (modo por defecto, "como antes"): el mapa no se mueve de su
     // sitio y se ve siempre con todos los pines — solo la foto de cabecera
@@ -2508,7 +2557,14 @@
         // panel de gestión y alojado en Cloudinary — enlaza la ficha del mapa
         // con la sección "Dentro de cada propiedad" y viceversa.
         video: String(r['VideoReel']||'').trim(),
-        planta: String(r['Planta']||'').trim()
+        planta: String(r['Planta']||'').trim(),
+        // NUEVO (20 dic 2026): plano de la vivienda (imagen subida desde el
+        // panel) con sus propios m²/habitaciones/baños -- el botón "Planos"
+        // de la ficha solo aparece si hay imagen.
+        plano: String(r['Plano']||'').trim(),
+        planoM2: numFrom(r['PlanoM2']),
+        planoHabitaciones: intFrom(r['PlanoHabitaciones']),
+        planoBanos: intFrom(r['PlanoBanos'])
       };
     }).filter(Boolean);
   }
@@ -2601,8 +2657,12 @@
     if(e.target.classList && e.target.classList.contains('cee-overlay')){ e.target.classList.remove('open'); return; }
     var videoBtn = e.target.closest && e.target.closest('[data-videobadge]');
     if(videoBtn){ var vpid = videoBtn.getAttribute('data-videobadge'); var vpobj = all.filter(function(x){return x.id===vpid;})[0]; if(vpobj) abrirVideoOverlay(vpobj); return; }
+    var planoBtn = e.target.closest && e.target.closest('[data-planobadge]');
+    if(planoBtn){ var ppid = planoBtn.getAttribute('data-planobadge'); var ppobj = all.filter(function(x){return x.id===ppid;})[0]; if(ppobj) abrirPlanoOverlay(ppobj); return; }
+    if(e.target.closest && e.target.closest('[data-planoclose]')){ cerrarPlanoOverlay(); return; }
     if(e.target.closest && e.target.closest('[data-videoclose]')){ cerrarVideoOverlay(); return; }
     if(e.target.classList && e.target.classList.contains('video-overlay')){ cerrarVideoOverlay(); return; }
+    if(e.target.classList && e.target.classList.contains('plano-overlay')){ cerrarPlanoOverlay(); return; }
     var b = e.target.closest && e.target.closest('[data-share]'); if(!b) return;
     var p = all.filter(function(x){return x.id===b.dataset.share;})[0]; if(!p) return;
     share(tr('Propiedad en venta en ')+p.zona+(p.precio!=null?' · '+eur(p.precio):''), piso(p.id));
@@ -2615,7 +2675,7 @@
       else if(e.key==='ArrowRight') lbNav(1);
       return;
     }
-    if(e.key==='Escape'){ var openOv = document.querySelector('.cee-overlay.open'); if(openOv) openOv.classList.remove('open'); var openVOv = document.querySelector('.video-overlay.open'); if(openVOv) cerrarVideoOverlay(); }
+    if(e.key==='Escape'){ var openOv = document.querySelector('.cee-overlay.open'); if(openOv) openOv.classList.remove('open'); var openVOv = document.querySelector('.video-overlay.open'); if(openVOv) cerrarVideoOverlay(); var openPOv = document.querySelector('.plano-overlay.open'); if(openPOv) cerrarPlanoOverlay(); }
     if((e.key==='Enter'||e.key===' ') && e.target.closest && e.target.closest('[data-lightbox]')){
       e.preventDefault();
       try{ openLightbox(JSON.parse(e.target.closest('[data-lightbox]').getAttribute('data-lightbox')),0); }catch(err){}
