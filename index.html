@@ -2971,9 +2971,19 @@
     // Ratón: la rueda (vertical, la de toda la vida) mueve el carrusel en
     // horizontal cuando está en modo escritorio — así no hace falta arrastrar
     // la barra de scroll a mano.
+    // FIX (20 dic 2026, a petición de Fer): si el carrusel ya está en su
+    // extremo (del todo a la izquierda o del todo a la derecha) y se sigue
+    // deslizando en esa misma dirección, dejamos pasar el gesto para que
+    // haga scroll normal de la página en vez de tragárselo siempre — si no,
+    // en Mac el deslizador de dos dedos del trackpad (o la rueda del ratón)
+    // se quedaba "atrapado" encima de esta fila y había que sacar el cursor
+    // de ahí para que la página volviera a moverse.
     reelsEl.addEventListener('wheel', function(e){
       if(reelsEsVertical()) return;
       if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var alInicio = reelsEl.scrollLeft <= 0;
+      var alFinal = reelsEl.scrollLeft >= (reelsEl.scrollWidth - reelsEl.clientWidth - 1);
+      if((e.deltaY < 0 && alInicio) || (e.deltaY > 0 && alFinal)) return;
       reelsEl.scrollLeft += e.deltaY;
       e.preventDefault();
     }, { passive:false });
