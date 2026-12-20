@@ -216,16 +216,20 @@
   .pin-crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:15px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:crownPulse 1.8s ease-in-out infinite;}
   @keyframes crownPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.18);}}
   .pin-bajada{position:absolute;top:3px;right:-5px;width:15px;height:15px;border-radius:50%;background:#faff00;color:#c40000;font-size:10px;line-height:15px;text-align:center;font-weight:900;border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 4px rgba(0,0,0,.45);}
+  .pin-nuevo{position:absolute;top:1px;left:-38px;background:linear-gradient(135deg,#34d399,#059669);color:#fff;font:800 9.5px/1 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:999px;box-shadow:0 3px 8px -2px rgba(5,150,105,.65);white-space:nowrap;pointer-events:none;animation:nuevoPulse 1.8s ease-in-out infinite;}
+  @keyframes nuevoPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
   .finca-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#f5cf5c,#c9962b);color:#1a1200;font:800 11px/1 'Inter',sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px -3px rgba(212,165,56,.7);}
   /* OFF MARKET: propiedad que no se anuncia públicamente (solo se enseña por
      contacto directo) — píldora morada en la tarjeta, pin de otro color en el
      mapa (ver pinHtmlFor) y etiqueta también en el reel de vídeo. */
   .offmarket-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#c084fc,#7e22ce);color:#fff;font:800 11px/1 'Inter',sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px -3px rgba(126,34,206,.7);}
+  .nuevo-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#34d399,#059669);color:#fff;font:800 11px/1 'Inter',sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px -3px rgba(5,150,105,.6);}
   .bajada-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ff6b4a,#e2231a);color:#fff;font:800 11px/1 'Inter',sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px -3px rgba(226,35,26,.6);}
   .pr-old{font-size:13px;font-weight:600;color:#9a9a9a;text-decoration:line-through;margin-right:7px;}
   .row .rs.bajada-rs{background:linear-gradient(135deg,#ff6b4a,#e2231a);color:#fff;border-color:#e2231a;}
   .row .rs.finca-rs{background:linear-gradient(135deg,#f5cf5c,#c9962b);color:#1a1200;border-color:#c9962b;}
   .row .rs.offmarket-rs{background:linear-gradient(135deg,#c084fc,#7e22ce);color:#fff;border-color:#7e22ce;}
+  .row .rs.nuevo-rs{background:linear-gradient(135deg,#34d399,#059669);color:#fff;border-color:#059669;}
   /* En móvil: Compra/Alquiler arriba y Piso/Local debajo, cada pareja
      repartiéndose el ancho al 50/50 (antes cada botón media lo que ocupaba
      su texto, así que no quedaban ni alineados entre filas ni iguales
@@ -810,6 +814,7 @@
   .reel-op-tag.venta{color:#ffcf7a;border-color:rgba(245,148,31,.5);}
   .reel-offmarket-tag{position:absolute;top:52px;left:56px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:rgba(10,14,24,.78);backdrop-filter:blur(3px);color:#d8b4fe;border:1px solid rgba(192,132,252,.5);font:800 10.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);pointer-events:none;}
   .reel-reservado-tag{position:absolute;left:56px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:var(--ink-2);backdrop-filter:blur(3px);color:#ffd9c0;border:1px solid rgba(255,217,192,.35);font:800 10.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);pointer-events:none;}
+  .reel-nuevo-tag{position:absolute;left:56px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#34d399,#059669);color:#fff;border:1px solid rgba(255,255,255,.3);font:800 10.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);pointer-events:none;}
   /* Capa inferior, pegada al vídeo (no debajo de él): datos de la propiedad
      y botón "Ver ficha" sobre una franja oscura degradada, igual que las
      leyendas de un reel real. */
@@ -1749,7 +1754,16 @@
     if(p.offMarket) pinHtml = pinHtml.replace(/#e2231a/g,'#a855f7').replace(/#5b8dff/g,'#a855f7');
     if(p.fincaRegia) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-crown">👑</span>');
     if(hayBajada(p)) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-bajada">↓</span>');
+    if(esNuevo(p)) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-nuevo">'+esc(tr('NUEVO'))+'</span>');
     return pinHtml;
+  }
+  // NUEVO (20 dic 2026): un activo recién publicado se marca como "NUEVO"
+  // durante sus primeras dos semanas (14 días) desde su Fecha de alta en
+  // PropiedadesVenta -- no hace falta tocar nada a mano, se apaga solo.
+  function esNuevo(p){
+    if(!p.fechaAlta || isNaN(p.fechaAlta.getTime())) return false;
+    var dias = (Date.now() - p.fechaAlta.getTime()) / 86400000;
+    return dias >= 0 && dias <= 14;
   }
   // Logo del colaborador externo (Ancor Investments, etc.) sobre la foto, con
   // fondo blanco para que se lea bien encima de cualquier imagen. Apialia no
@@ -2138,6 +2152,7 @@
         (hayBajada(p)?'<span class="bajada-badge" style="position:absolute;bottom:12px;right:12px;">↓ '+tr('Bajada de precio')+'</span>':'')+
         (p.offMarket?'<span class="offmarket-badge" style="position:absolute;bottom:12px;left:12px;">🔒 OFF MARKET</span>':'')+
         (p.reservado?'<span class="ribbon">'+tr('RESERVADO')+'</span>':'')+
+        (esNuevo(p)?'<span class="nuevo-badge" style="position:absolute;top:12px;left:50%;transform:translateX(-50%);">🆕 '+tr('NUEVO')+'</span>':'')+
       '</div>'+
       '<button class="d-close" type="button" aria-label="'+tr('Cerrar')+'" data-close>✕</button>'+
       '<button class="d-fs" type="button" aria-label="'+tr('Pantalla completa')+'" data-fs-toggle>'+ICON_EXPAND+'</button>'+
@@ -2292,7 +2307,7 @@
 
   function emptyHTML(){ return esc(tr('No hay propiedades con esos filtros. Prueba a limpiarlos o '))+'<a style="text-decoration:underline" href="'+esc(wa(tr('Hola AG Núñez, busco una propiedad para comprar en Barcelona')))+'" target="_blank" rel="noopener">'+esc(tr('cuéntame qué buscas'))+'</a>.'; }
   function rowHTML(p){
-    return '<span class="zona">'+esc(p.zona)+'</span><span class="tt">'+esc(p.titulo)+(p.fincaRegia?'<span class="rs finca-rs">👑 '+tr('FINCA REGIA')+'</span>':'')+(p.offMarket?'<span class="rs offmarket-rs">🔒 OFF MARKET</span>':'')+(hayBajada(p)?'<span class="rs bajada-rs">↓ '+tr('BAJADA')+'</span>':'')+(p.reservado?'<span class="rs">'+tr('RESERVADO')+'</span>':'')+'</span>'+
+    return '<span class="zona">'+esc(p.zona)+'</span><span class="tt">'+esc(p.titulo)+(p.fincaRegia?'<span class="rs finca-rs">👑 '+tr('FINCA REGIA')+'</span>':'')+(p.offMarket?'<span class="rs offmarket-rs">🔒 OFF MARKET</span>':'')+(hayBajada(p)?'<span class="rs bajada-rs">↓ '+tr('BAJADA')+'</span>':'')+(p.reservado?'<span class="rs">'+tr('RESERVADO')+'</span>':'')+(esNuevo(p)?'<span class="rs nuevo-rs">🆕 '+tr('NUEVO')+'</span>':'')+'</span>'+
         (p.precio!=null?'<span class="pr">'+(hayBajada(p)?'<span class="pr-old">'+eur(p.precioAnterior)+'</span>':'')+eur(p.precio)+'</span>':'');
   }
   function render(list){
@@ -2450,6 +2465,7 @@
         m2: numFrom(r['Metros']),
         disponibilidad: '',
         reservado: estado==='Reservada',
+        fechaAlta: r['Fecha'] ? new Date(r['Fecha']) : null,
         operacion: operacion,
         // NUEVO (27 sept 2026): datos extra opcionales — solo se muestran en la
         // ficha pública cuando tienen valor (ver extraInfoHTML).
@@ -2692,19 +2708,35 @@
         tag.innerHTML = esAlquiler ? ('🔑 '+esc(tr('Alquiler'))) : ('🏠 '+esc(tr('Venta')));
         d.appendChild(tag);
 
+        // Etiquetas apiladas debajo del tag Venta/Alquiler: cada una que
+        // aplique ocupa la siguiente posición libre (38px más abajo),
+        // para que nunca se solapen entre sí sea cual sea la combinación.
+        var reelTagStackTop = 52;
         if(p.offMarket){
           var offTag = document.createElement('span');
           offTag.className = 'reel-offmarket-tag';
+          offTag.style.top = reelTagStackTop + 'px';
           offTag.innerHTML = '🔒 OFF MARKET';
           d.appendChild(offTag);
+          reelTagStackTop += 38;
         }
 
         if(p.reservado){
           var resTag = document.createElement('span');
           resTag.className = 'reel-reservado-tag';
-          resTag.style.top = p.offMarket ? '90px' : '52px';
+          resTag.style.top = reelTagStackTop + 'px';
           resTag.innerHTML = '🔒 ' + esc(tr('Reservada'));
           d.appendChild(resTag);
+          reelTagStackTop += 38;
+        }
+
+        if(esNuevo(p)){
+          var nuevoTag = document.createElement('span');
+          nuevoTag.className = 'reel-nuevo-tag';
+          nuevoTag.style.top = reelTagStackTop + 'px';
+          nuevoTag.innerHTML = '🆕 ' + esc(tr('NUEVO'));
+          d.appendChild(nuevoTag);
+          reelTagStackTop += 38;
         }
 
         var muteBtn = document.createElement('button');
