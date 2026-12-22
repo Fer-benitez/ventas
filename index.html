@@ -251,6 +251,8 @@
   @keyframes crownPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.18);}}
   .pin-bajada{position:absolute;top:3px;right:-5px;width:15px;height:15px;border-radius:50%;background:#faff00;color:#c40000;font-size:10px;line-height:15px;text-align:center;font-weight:900;border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 4px rgba(0,0,0,.45);}
   .pin-nuevo{position:absolute;top:1px;left:-38px;background:linear-gradient(135deg,#34d399,#059669);color:#fff;font:800 9.5px/1 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:999px;box-shadow:0 3px 8px -2px rgba(5,150,105,.65);white-space:nowrap;pointer-events:none;animation:nuevoPulse 1.8s ease-in-out infinite;}
+  /* Local con ventajas (licencia activa / sin traspaso / carencia) — 22 dic 2026 */
+  .pin-local{position:absolute;bottom:-3px;left:-6px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff7d6,#f0c36a 60%,#c9962b);color:#4a2e00;font-size:10px;line-height:16px;text-align:center;border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 4px rgba(0,0,0,.45);}
   @keyframes nuevoPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
   .finca-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#f5cf5c,#c9962b);color:#1a1200;font:800 11px/1 'Inter',sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px -3px rgba(212,165,56,.7);}
   /* OFF MARKET: propiedad que no se anuncia públicamente (solo se enseña por
@@ -270,6 +272,8 @@
   .row .rs.op-rs{font-weight:800;}
   .row .rs.op-venta-rs{background:rgba(226,35,26,.16);color:#ff9b8c;border-color:rgba(226,35,26,.5);}
   .row .rs.op-alquiler-rs{background:rgba(91,141,255,.16);color:#9fc0ff;border-color:rgba(91,141,255,.5);}
+  /* Local con ventajas (licencia activa / sin traspaso / carencia) — 22 dic 2026 */
+  .row .rs.local-rs{background:linear-gradient(135deg,#f5cf5c,#d9ac3a);color:#2a1d00;border-color:#c9962b;cursor:help;}
   /* En móvil: Compra/Alquiler arriba y Piso/Local debajo, cada pareja
      repartiéndose el ancho al 50/50 (antes cada botón media lo que ocupaba
      su texto, así que no quedaban ni alineados entre filas ni iguales
@@ -432,6 +436,15 @@
   .detail .agn-badge{position:absolute;top:12px;left:12px;z-index:2;height:40px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));display:block;}
   .detail .facts{display:flex;flex-wrap:wrap;gap:9px 16px;margin:2px 0 0;}
   .detail .facts .f{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--white);}
+  /* Ventajas del local (licencia activa / sin traspaso / carencia) — 22 dic
+     2026: fila de chips bien visible, sin desplegable, justo debajo de
+     habitaciones/zona/metros, para que destaquen a simple vista. */
+  .local-ventajas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .local-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;font:800 11.5px/1.3 'Inter',sans-serif;letter-spacing:.02em;padding:7px 11px;border-radius:10px;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);}
+  .local-chip small{font-size:10.5px;font-weight:600;letter-spacing:0;opacity:.85;}
+  .local-chip-licencia{background:linear-gradient(135deg,#5ee0c4,#0f9d7f);color:#04221b;}
+  .local-chip-traspaso{background:linear-gradient(135deg,#8fd0ff,#3c8fd9);color:#04223b;}
+  .local-chip-carencia{background:linear-gradient(135deg,#f5cf5c,#c9962b);color:#2a1d00;}
   .detail .facts .f svg{width:17px;height:17px;color:#fff;stroke-width:2;flex:none;}
   .detail .descwrap{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:2px 0 0;}
   .detail .desc{font-size:13px;line-height:1.55;color:#cfd6e3;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
@@ -1918,6 +1931,10 @@
   // Bajada de precio (como en Idealista): true solo si hay un precio anterior
   // guardado y es mayor que el actual.
   function hayBajada(p){ return p.precioAnterior!=null && p.precio!=null && p.precioAnterior > p.precio; }
+  // NUEVO (22 dic 2026): un local comercial con alguna de estas tres ventajas
+  // (licencia de actividad ya activa, no hace falta traspaso, o hay carencia
+  // para empezar el proyecto) se destaca en el pin, la tarjeta y la ficha.
+  function localDestacado(p){ return p.subtipo==='Local' && (p.licenciaActiva || p.sinTraspaso || p.carencia); }
   // Construye el HTML del pin (icono + badges de corona/bajada) para una
   // propiedad — se usa tanto en el mapa normal (render) como en la mini-vista
   // de un solo activo dentro de la ficha a pantalla completa.
@@ -1932,6 +1949,7 @@
     if(p.fincaRegia) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-crown">👑</span>');
     if(hayBajada(p)) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-bajada">↓</span>');
     if(esNuevo(p)) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-nuevo">'+esc(tr('NUEVO'))+'</span>');
+    if(localDestacado(p)) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-local" title="'+esc(tr('Local con ventajas: licencia activa, sin traspaso y/o carencia'))+'">⭐</span>');
     return pinHtml;
   }
   // NUEVO (20 dic 2026): un activo recién publicado se marca como "NUEVO"
@@ -2143,6 +2161,19 @@
       return '<span class="xline lbadge" style="background:'+bc.bg+';color:'+bc.color+'">'+esc(m[1]+m[2])+'</span>';
     }
     return '<span class="xline"><svg class="ic"><use href="#i-bus"/></svg>'+esc(txt)+'</span>';
+  }
+  // NUEVO (22 dic 2026): ventajas de un local comercial (licencia de actividad
+  // ya activa, no hace falta traspaso, hay carencia para empezar el proyecto)
+  // — a diferencia de extraInfoHTML() de abajo, esto NO va escondido detrás de
+  // un desplegable: Fer quiere que resalte a la vista, así que sale siempre
+  // visible, justo debajo de habitaciones/zona/metros.
+  function localVentajasHTML(p){
+    if(!localDestacado(p)) return '';
+    var chips = [];
+    if(p.licenciaActiva) chips.push('<span class="local-chip local-chip-licencia">🩺 '+tr('Licencia activa')+(p.licenciaActivaTipo?'<small>'+esc(p.licenciaActivaTipo)+'</small>':'')+'</span>');
+    if(p.sinTraspaso) chips.push('<span class="local-chip local-chip-traspaso">🙌 '+tr('Sin traspaso')+'</span>');
+    if(p.carencia) chips.push('<span class="local-chip local-chip-carencia">⏳ '+tr('Con carencia')+(p.carenciaDetalle?'<small>'+esc(p.carenciaDetalle)+'</small>':'')+'</span>');
+    return '<div class="local-ventajas">'+chips.join('')+'</div>';
   }
   function extraInfoHTML(p){
     /* NOTA PARA FER: cada dato de aquí es opcional — si no lo rellenas en el
@@ -2377,6 +2408,7 @@
         '<div class="bd detail-main"><span class="zona">'+esc(p.zona)+'</span><h3>'+esc(p.calle||p.titulo)+'</h3>'+
         (p.precio!=null?'<div class="pr">'+(hayBajada(p)?'<span class="pr-old">'+eur(p.precioAnterior)+'</span>':'')+eur(p.precio)+'</div>':'')+
         '<div class="facts">'+fact('i-bed',p.habitaciones!=null?(p.habitaciones+' '+tr('hab.')):'')+fact('i-pin',p.zona)+fact('i-ruler',p.m2!=null?(p.m2+' m²'):'')+'</div>'+
+        localVentajasHTML(p)+
         (vbadge?'<div class="card-video-slot">'+vbadge+'</div>':'')+
         (descripcionLocalizada(p)?('<div class="descwrap"><p class="desc">'+esc(descripcionLocalizada(p))+'</p><button type="button" class="desc-toggle" data-desc-toggle>'+tr('Ver más')+'</button></div>'):'')+
         extraInfoHTML(p)+
@@ -2515,10 +2547,19 @@
   }
 
   function emptyHTML(){ return esc(tr('No hay propiedades con esos filtros. Prueba a limpiarlos o '))+'<a style="text-decoration:underline" href="'+esc(wa(tr('Hola AG Núñez, busco una propiedad para comprar en Barcelona')))+'" target="_blank" rel="noopener">'+esc(tr('cuéntame qué buscas'))+'</a>.'; }
+  // Resumen corto (para el title/tooltip del badge de la tarjeta) de qué
+  // ventajas concretas tiene este local — igual lógica que extraInfoHTML.
+  function localDestacadoResumen(p){
+    var partes = [];
+    if(p.licenciaActiva) partes.push(tr('Licencia activa')+(p.licenciaActivaTipo?' ('+p.licenciaActivaTipo+')':''));
+    if(p.sinTraspaso) partes.push(tr('Sin traspaso'));
+    if(p.carencia) partes.push(tr('Con carencia')+(p.carenciaDetalle?' ('+p.carenciaDetalle+')':''));
+    return partes.join(' · ');
+  }
   function rowHTML(p){
     var esAlquiler = p.operacion==='Alquiler';
     var opRs = '<span class="rs op-rs '+(esAlquiler?'op-alquiler-rs':'op-venta-rs')+'">'+(esAlquiler?tr('ALQUILER'):tr('VENTA'))+'</span>';
-    return '<span class="zona">'+esc(p.zona)+'</span><span class="tt">'+esc(p.titulo)+opRs+(p.fincaRegia?'<span class="rs finca-rs">👑 '+tr('FINCA REGIA')+'</span>':'')+(p.offMarket?'<span class="rs offmarket-rs">🔒 OFF MARKET</span>':'')+(hayBajada(p)?'<span class="rs bajada-rs">↓ '+tr('BAJADA')+'</span>':'')+(p.reservado?'<span class="rs">'+tr('RESERVADO')+'</span>':'')+(esNuevo(p)?'<span class="rs nuevo-rs">🆕 '+tr('NUEVO')+'</span>':'')+'</span>'+
+    return '<span class="zona">'+esc(p.zona)+'</span><span class="tt">'+esc(p.titulo)+opRs+(p.fincaRegia?'<span class="rs finca-rs">👑 '+tr('FINCA REGIA')+'</span>':'')+(p.offMarket?'<span class="rs offmarket-rs">🔒 OFF MARKET</span>':'')+(hayBajada(p)?'<span class="rs bajada-rs">↓ '+tr('BAJADA')+'</span>':'')+(p.reservado?'<span class="rs">'+tr('RESERVADO')+'</span>':'')+(esNuevo(p)?'<span class="rs nuevo-rs">🆕 '+tr('NUEVO')+'</span>':'')+(localDestacado(p)?'<span class="rs local-rs" title="'+esc(localDestacadoResumen(p))+'">⭐ '+tr('VENTAJAS')+'</span>':'')+'</span>'+
         (p.precio!=null?'<span class="pr">'+(hayBajada(p)?'<span class="pr-old">'+eur(p.precioAnterior)+'</span>':'')+eur(p.precio)+'</span>':'');
   }
   function render(list){
@@ -2703,6 +2744,15 @@
         subtipo: String(r['Subtipo']||'Vivienda').trim() || 'Vivienda',
         fincaRegia: /^(s[ií]|true|1|x|yes)$/i.test(String(r['FincaRegia']||'').trim()),
         offMarket: /^(s[ií]|true|1|x|yes)$/i.test(String(r['OffMarket']||'').trim()),
+        // NUEVO (22 dic 2026): ventajas de un local comercial, a destacar en el
+        // mapa público — licencia de actividad ya activa (con su tipo, ej.
+        // "Clínica sanitaria / dental"), no hace falta traspaso, y/o hay un
+        // periodo de carencia para empezar el proyecto.
+        licenciaActiva: /^(s[ií]|true|1|x|yes)$/i.test(String(r['LicenciaActiva']||'').trim()),
+        licenciaActivaTipo: String(r['LicenciaActivaTipo']||'').trim(),
+        sinTraspaso: /^(s[ií]|true|1|x|yes)$/i.test(String(r['SinTraspaso']||'').trim()),
+        carencia: /^(s[ií]|true|1|x|yes)$/i.test(String(r['Carencia']||'').trim()),
+        carenciaDetalle: String(r['CarenciaDetalle']||'').trim(),
         ceeCodigo: String(r['CEE Código Registro']||'').trim(),
         ceeConsumoLetra: String(r['CEE Consumo Letra']||'').trim().toUpperCase(),
         ceeConsumoValor: String(r['CEE Consumo Valor']||'').trim(),
