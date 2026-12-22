@@ -240,9 +240,13 @@
   .finca-btn:hover{background:#45484e;color:#fff;}
   .finca-btn:active{transform:scale(.95);}
   .finca-btn.active{background:linear-gradient(135deg,#f5cf5c,#c9962b);color:#1a1200;box-shadow:0 8px 18px -8px rgba(212,165,56,.7);}
-  /* "Solo lo nuevo" (22 dic 2026): mismo botón que Finca Regia pero en verde
-     (el mismo verde del badge 🆕 NUEVO) para distinguirlo a simple vista. */
-  .nuevo-btn.active{background:linear-gradient(135deg,#34d399,#059669);color:#04220f;box-shadow:0 8px 18px -8px rgba(5,150,105,.7);}
+  /* "Solo lo nuevo" (22 dic 2026, colores invertidos el mismo día a petición
+     de Fer): en reposo sale en verde (el mismo verde del badge 🆕 NUEVO) para
+     que se note que es el botón de "nuevo"; al activarlo pasa a negro, al
+     revés que los demás botones de este grupo. */
+  .nuevo-btn{background:linear-gradient(135deg,#34d399,#059669);color:#04220f;border-color:transparent;}
+  .nuevo-btn:hover{background:linear-gradient(135deg,#4ee3ad,#06a476);color:#04220f;}
+  .nuevo-btn.active{background:var(--black-3);color:#9ff5cf;box-shadow:0 8px 18px -8px rgba(0,0,0,.7);}
   .pin-crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:15px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:crownPulse 1.8s ease-in-out infinite;}
   @keyframes crownPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.18);}}
   .pin-bajada{position:absolute;top:3px;right:-5px;width:15px;height:15px;border-radius:50%;background:#faff00;color:#c40000;font-size:10px;line-height:15px;text-align:center;font-weight:900;border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 4px rgba(0,0,0,.45);}
