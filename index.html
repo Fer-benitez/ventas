@@ -1966,9 +1966,21 @@
   function colaboradorLogoHTML(p){
     var c = p.colaboracion && COLABORADORES[p.colaboracion];
     if(!c || !c.logo) return '';
-    return '<div style="position:absolute;top:58px;left:12px;z-index:2;background:#fff;border-radius:8px;padding:6px 8px;box-shadow:0 4px 10px rgba(0,0,0,.4);">'+
+    // Si el colaborador tiene logo propio, la ficha es 100% suya (no de AG
+    // Núñez — caso Ancor Investments, pedido de Fer el 22 dic 2026), así que
+    // su logo ocupa el sitio donde iría el de AG Núñez en vez de ir debajo.
+    return '<div style="position:absolute;top:12px;left:12px;z-index:2;background:#fff;border-radius:8px;padding:6px 8px;box-shadow:0 4px 10px rgba(0,0,0,.4);">'+
       '<img src="'+esc(c.logo)+'" alt="'+esc(p.colaboracion)+'" style="height:28px;width:auto;display:block;">'+
       '</div>';
+  }
+  // true cuando la propiedad viene de un colaborador externo con logo propio
+  // (p.ej. Ancor Investments): esa ficha no debe llevar NADA de marca AG
+  // Núñez (ni badge, ni AICAT/API propios, ni "Un producto de..."). Apialia
+  // no tiene logo en este sistema, así que para Apialia esto da false y la
+  // ficha sigue exactamente como antes (marca AG Núñez de siempre).
+  function esColaboracionExterna(p){
+    var c = p.colaboracion && COLABORADORES[p.colaboracion];
+    return !!(c && c.logo);
   }
   var base = location.href.split('#')[0].split('?')[0];
   var piso = function(id){ return base + '?piso=' + encodeURIComponent(id); };
@@ -2327,18 +2339,24 @@
   }
   function legalHTML(p){
     var items = [];
-    if(AICAT_NUM) items.push('<span class="lg"><b>'+esc(tr('Nº AICAT'))+'</b> '+esc(AICAT_NUM)+'</span>');
-    if(API_NUM) items.push('<span class="lg"><b>'+esc(tr('Nº API'))+'</b> '+esc(API_NUM)+'</span>');
-    // Si la propiedad viene de un colaborador externo con sus propios números
-    // de registro, se añaden aquí — y solo si los ha rellenado (si no, no sale nada).
+    // Si la propiedad es de un colaborador externo con logo propio (p.ej.
+    // Ancor Investments), la ficha es solo suya: no se mezclan los números
+    // de registro de AG Núñez con los del colaborador — pedido de Fer el 22
+    // dic 2026 ("esto no es como en Apialia, esto es solo de Ancor
+    // Investments, no es de AG Núñez"). Apialia no tiene logo en este
+    // sistema, así que para Apialia esExterna es false y no cambia nada.
     var colab = p.colaboracion && COLABORADORES[p.colaboracion];
-    if(colab && colab.aicat) items.push('<span class="lg"><b>'+esc(tr('Nº AICAT'))+'</b> '+esc(colab.aicat)+'</span>');
-    if(colab && colab.api) items.push('<span class="lg"><b>'+esc(tr('Nº API'))+'</b> '+esc(colab.api)+'</span>');
+    var esExterna = esColaboracionExterna(p);
+    if(!esExterna && AICAT_NUM) items.push('<span class="lg"><b>'+esc(tr('Nº AICAT'))+'</b> '+esc(AICAT_NUM)+'</span>');
+    if(!esExterna && API_NUM) items.push('<span class="lg"><b>'+esc(tr('Nº API'))+'</b> '+esc(API_NUM)+'</span>');
+    if(esExterna && colab.aicat) items.push('<span class="lg"><b>'+esc(tr('Nº AICAT'))+'</b> '+esc(colab.aicat)+'</span>');
+    if(esExterna && colab.api) items.push('<span class="lg"><b>'+esc(tr('Nº API'))+'</b> '+esc(colab.api)+'</span>');
     items.push(ceeBadgeHTML(p));
     // NOTA: el botón de vídeo ya no va aquí — en la ficha a pantalla completa
     // se coloca arriba, junto al mapa (ver detailHTML / .detail-video-slot),
     // para que se vea bien también en ordenador en vez de quedar perdido
     // entre las pastillas pequeñas del pie legal.
+    if(esExterna) return '<div class="legal">'+items.join('')+'</div>';
     return '<div class="legal">'+items.join('')+'<img class="legal-logo" src="agn-logo-color.png" alt="Fincas A.G. Núñez" width="241" height="93">'+
       '<span class="legal-caption">'+esc(tr('Un producto de Fincas A.G. Núñez'))+'</span></div>';
   }
@@ -2386,7 +2404,7 @@
         (fotos.length?' data-lightbox=\''+esc(JSON.stringify(fotos))+'\' role="button" tabindex="0"':' role="img"')+
         ' aria-label="'+esc(fotos.length?tr('Ver fotos de la propiedad en ')+p.zona:tr('Foto de la propiedad en ')+p.zona)+'"></div>'+
         carouselSlidesHTML(fotos)+
-        '<img class="agn-badge" src="agn-logo-color.png" alt="Fincas A.G. Núñez" width="241" height="93">'+
+        (esColaboracionExterna(p) ? '' : '<img class="agn-badge" src="agn-logo-color.png" alt="Fincas A.G. Núñez" width="241" height="93">')+
         colaboradorLogoHTML(p)+
         (p.fincaRegia?'<span class="finca-badge" style="position:absolute;top:12px;right:12px;">👑 '+tr('Finca Regia')+'</span>':'')+
         (hayBajada(p)?'<span class="bajada-badge" style="position:absolute;bottom:12px;right:12px;">↓ '+tr('Bajada de precio')+'</span>':'')+
