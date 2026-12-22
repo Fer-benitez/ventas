@@ -151,11 +151,38 @@
   .btn.wa{background:var(--wa);border-color:var(--wa);}
   .btn.ideal{background:#7cb92e;border-color:#7cb92e;color:#0d1a04!important;font-weight:800;}
   .btn.ideal:hover{background:#8fd033;}
-  .hero{padding:34px 0 18px;}
-  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding-bottom:9px;border-bottom:3px solid var(--red);margin-bottom:16px;}
-  .hero h1{font-size:clamp(28px,4.2vw,46px);max-width:760px;}
-  .hero p{color:var(--muted);margin-top:12px;max-width:620px;line-height:1.6;}
-  .count{display:inline-block;margin-left:10px;font-size:13px;font-weight:700;color:var(--red);background:rgba(226,35,26,.12);border:1px solid var(--red-dim);border-radius:999px;padding:3px 12px;vertical-align:middle;}
+  /* ---- portada "mapa cinemático" (22 dic 2026): la imagen manda, el texto
+     queda en segundo plano, con un degradado (scrim) encima para que siga
+     leyéndose bien. Desktop y móvil usan dos composiciones distintas
+     (hero-map-bg.svg / hero-map-bg-mobile.svg), nunca la misma imagen
+     recortada sin más. ---- */
+  .hero{
+    position:relative;overflow:hidden;isolation:isolate;
+    border-radius:26px;margin:20px 0 22px;padding:72px 46px 46px;
+    min-height:400px;display:flex;align-items:flex-end;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.6);
+  }
+  .hero-bg{position:absolute;inset:0;z-index:0;background-repeat:no-repeat;background-size:cover;background-position:center;}
+  .hero-bg-desktop{background-image:url('hero-map-bg.svg');}
+  .hero-bg-mobile{display:none;background-image:url('hero-map-bg-mobile.svg');}
+  .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(185deg,rgba(15,16,18,.08) 0%,rgba(15,16,18,.22) 38%,rgba(15,16,18,.72) 78%,rgba(15,16,18,.94) 100%);}
+  .hero-content{position:relative;z-index:2;max-width:720px;}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#d9ab5c;padding-bottom:9px;border-bottom:2px solid rgba(226,35,26,.75);margin-bottom:14px;}
+  .hero h1{font-size:clamp(24px,3.1vw,38px);max-width:620px;text-shadow:0 2px 18px rgba(0,0,0,.55);}
+  .hero p{color:#d6d3ce;margin-top:10px;max-width:560px;line-height:1.6;text-shadow:0 1px 10px rgba(0,0,0,.5);}
+  .hero p.hero-sub{color:#aaadb4;font-size:13.5px;}
+  .count{display:inline-block;margin-left:10px;font-size:13px;font-weight:700;color:#ffb199;background:rgba(226,35,26,.22);border:1px solid rgba(226,35,26,.55);border-radius:999px;padding:3px 12px;vertical-align:middle;backdrop-filter:blur(2px);}
+  @media(max-width:640px){
+    /* En móvil la imagen pasa a ser una franja superior (no un fondo a
+       pantalla completa): así el "mapa" se luce pero el texto se queda
+       siempre sobre fondo sólido y se lee perfecto. */
+    .hero{display:block;padding:0 0 26px;min-height:0;border-radius:20px;align-items:stretch;}
+    .hero-bg-desktop{display:none;}
+    .hero-bg-mobile{display:block;inset:0 0 auto 0;height:240px;}
+    .hero-scrim{inset:0 0 auto 0;height:240px;background:linear-gradient(180deg,rgba(15,16,18,0) 0%,rgba(15,16,18,.5) 70%,var(--black-2) 100%);}
+    .hero-content{max-width:none;margin-top:196px;background:var(--black-2);padding:20px 22px 2px;border-radius:16px 16px 0 0;}
+    .hero h1{max-width:none;}
+  }
   /* Píldoras de filtro (Zona/Precio/Habitaciones): mismo lenguaje visual que
      los botones Compra/Alquiler/Piso/Local de arriba (forma de píldora,
      mismo gris de reposo, icono en rojo, texto en mayúsculas) para que
@@ -1050,10 +1077,15 @@
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">Venta · Alquiler · Barcelona</span>
-    <div class="hero-row"><h1>Propiedades en venta y alquiler disponibles ahora<span class="count" id="count">…</span></h1><button class="bellbtn bell-hero" type="button" data-alert aria-label="Avísame de propiedades nuevas" title="Avísame de propiedades nuevas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21a2 2 0 004 0"/></svg><i class="bdot" aria-hidden="true"></i></button></div>
-    <p>Mira dónde está cada propiedad, su precio y sus fotos. Cuando una te encaje, pide la visita desde su ficha: te contesto yo directamente.</p>
-    <p class="hero-sub">Este mapa es HabiClic, la herramienta con la que centralizo y comparto contigo, en un único sitio, todas las propiedades que tengo disponibles.</p>
+    <div class="hero-bg hero-bg-desktop" aria-hidden="true"></div>
+    <div class="hero-bg hero-bg-mobile" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Venta · Alquiler · Barcelona</span>
+      <div class="hero-row"><h1>Propiedades en venta y alquiler disponibles ahora<span class="count" id="count">…</span></h1><button class="bellbtn bell-hero" type="button" data-alert aria-label="Avísame de propiedades nuevas" title="Avísame de propiedades nuevas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21a2 2 0 004 0"/></svg><i class="bdot" aria-hidden="true"></i></button></div>
+      <p>Mira dónde está cada propiedad, su precio y sus fotos. Cuando una te encaje, pide la visita desde su ficha: te contesto yo directamente.</p>
+      <p class="hero-sub">Este mapa es HabiClic, la herramienta con la que centralizo y comparto contigo, en un único sitio, todas las propiedades que tengo disponibles.</p>
+    </div>
   </section>
 
   <div class="op-filters" id="opFilters" hidden>
@@ -1878,10 +1910,11 @@
   function pinHtmlFor(p){
     var pinBase = p.operacion==='Alquiler' ? PIN_ALQUILER : PIN;
     var pinHtml = p.reservado?pinBase.replace('class="pin"','class="pin res"'):pinBase;
-    // OFF MARKET: un color distinto al rojo/azul habitual (venta/alquiler),
-    // para que se note de un vistazo en el mapa que esta propiedad no se
-    // anuncia públicamente.
-    if(p.offMarket) pinHtml = pinHtml.replace(/#e2231a/g,'#a855f7').replace(/#5b8dff/g,'#a855f7');
+    // OFF MARKET: solo cambia el color del pin a morado cuando es una VENTA
+    // (es donde Fer gana con el off-market). Un alquiler off-market conserva
+    // su color habitual (azul) y su cartel 🔒 OFF MARKET, pero no se pinta
+    // de morado — pedido explícito de Fer el 22 dic 2026.
+    if(p.offMarket && p.operacion!=='Alquiler') pinHtml = pinHtml.replace(/#e2231a/g,'#a855f7').replace(/#5b8dff/g,'#a855f7');
     if(p.fincaRegia) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-crown">👑</span>');
     if(hayBajada(p)) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-bajada">↓</span>');
     if(esNuevo(p)) pinHtml = pinHtml.replace('</svg>','</svg><span class="pin-nuevo">'+esc(tr('NUEVO'))+'</span>');
