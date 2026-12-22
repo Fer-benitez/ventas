@@ -240,6 +240,9 @@
   .finca-btn:hover{background:#45484e;color:#fff;}
   .finca-btn:active{transform:scale(.95);}
   .finca-btn.active{background:linear-gradient(135deg,#f5cf5c,#c9962b);color:#1a1200;box-shadow:0 8px 18px -8px rgba(212,165,56,.7);}
+  /* "Solo lo nuevo" (22 dic 2026): mismo botón que Finca Regia pero en verde
+     (el mismo verde del badge 🆕 NUEVO) para distinguirlo a simple vista. */
+  .nuevo-btn.active{background:linear-gradient(135deg,#34d399,#059669);color:#04220f;box-shadow:0 8px 18px -8px rgba(5,150,105,.7);}
   .pin-crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:15px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:crownPulse 1.8s ease-in-out infinite;}
   @keyframes crownPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.18);}}
   .pin-bajada{position:absolute;top:3px;right:-5px;width:15px;height:15px;border-radius:50%;background:#faff00;color:#c40000;font-size:10px;line-height:15px;text-align:center;font-weight:900;border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 4px rgba(0,0,0,.45);}
@@ -257,6 +260,12 @@
   .row .rs.finca-rs{background:linear-gradient(135deg,#f5cf5c,#c9962b);color:#1a1200;border-color:#c9962b;}
   .row .rs.offmarket-rs{background:linear-gradient(135deg,#c084fc,#7e22ce);color:#fff;border-color:#7e22ce;}
   .row .rs.nuevo-rs{background:linear-gradient(135deg,#34d399,#059669);color:#fff;border-color:#059669;}
+  /* VENTA/ALQUILER en la tarjeta (22 dic 2026): antes no se distinguía a
+     simple vista qué operación era cada activo en la lista. Mismo rojo/azul
+     que usan los pines del mapa, para que sea coherente de un vistazo. */
+  .row .rs.op-rs{font-weight:800;}
+  .row .rs.op-venta-rs{background:rgba(226,35,26,.16);color:#ff9b8c;border-color:rgba(226,35,26,.5);}
+  .row .rs.op-alquiler-rs{background:rgba(91,141,255,.16);color:#9fc0ff;border-color:rgba(91,141,255,.5);}
   /* En móvil: Compra/Alquiler arriba y Piso/Local debajo, cada pareja
      repartiéndose el ancho al 50/50 (antes cada botón media lo que ocupaba
      su texto, así que no quedaban ni alineados entre filas ni iguales
@@ -1097,6 +1106,7 @@
       <button type="button" class="sub-btn sub-local" id="subLocal" data-subtipo="Local" title="Local" aria-label="Local"><svg class="ic"><use href="#i-shop"/></svg>Local</button>
     </div>
     <button type="button" class="finca-btn" id="fincaBtn" data-finca="1" title="Finca Regia" aria-label="Filtrar solo Finca Regia" aria-pressed="false">👑 Finca Regia</button>
+    <button type="button" class="finca-btn nuevo-btn" id="nuevoBtn" data-nuevo="1" title="Ver solo lo nuevo" aria-label="Ver solo las propiedades nuevas" aria-pressed="false" hidden>🆕 Solo lo nuevo</button>
   </div>
 
   <div class="filters" id="filters" hidden>
@@ -1987,6 +1997,9 @@
   var subtipoActivos = { Vivienda: true, Local: false };
   // Finca Regia: filtro único (no pareado), apagado = se ven todas.
   var fincaRegiaFiltro = false;
+  // "Solo lo nuevo" (22 dic 2026): filtro de un clic para ver solo lo
+  // publicado en los últimos 14 días (mismo criterio que el badge 🆕 NUEVO).
+  var soloNuevoFiltro = false;
 
   var mapTouched = false;
   var suppressAutoTouch = false; // true mientras el mapa se mueve solo (flyTo de open()), no por acción manual del usuario
@@ -2499,7 +2512,9 @@
 
   function emptyHTML(){ return esc(tr('No hay propiedades con esos filtros. Prueba a limpiarlos o '))+'<a style="text-decoration:underline" href="'+esc(wa(tr('Hola AG Núñez, busco una propiedad para comprar en Barcelona')))+'" target="_blank" rel="noopener">'+esc(tr('cuéntame qué buscas'))+'</a>.'; }
   function rowHTML(p){
-    return '<span class="zona">'+esc(p.zona)+'</span><span class="tt">'+esc(p.titulo)+(p.fincaRegia?'<span class="rs finca-rs">👑 '+tr('FINCA REGIA')+'</span>':'')+(p.offMarket?'<span class="rs offmarket-rs">🔒 OFF MARKET</span>':'')+(hayBajada(p)?'<span class="rs bajada-rs">↓ '+tr('BAJADA')+'</span>':'')+(p.reservado?'<span class="rs">'+tr('RESERVADO')+'</span>':'')+(esNuevo(p)?'<span class="rs nuevo-rs">🆕 '+tr('NUEVO')+'</span>':'')+'</span>'+
+    var esAlquiler = p.operacion==='Alquiler';
+    var opRs = '<span class="rs op-rs '+(esAlquiler?'op-alquiler-rs':'op-venta-rs')+'">'+(esAlquiler?tr('ALQUILER'):tr('VENTA'))+'</span>';
+    return '<span class="zona">'+esc(p.zona)+'</span><span class="tt">'+esc(p.titulo)+opRs+(p.fincaRegia?'<span class="rs finca-rs">👑 '+tr('FINCA REGIA')+'</span>':'')+(p.offMarket?'<span class="rs offmarket-rs">🔒 OFF MARKET</span>':'')+(hayBajada(p)?'<span class="rs bajada-rs">↓ '+tr('BAJADA')+'</span>':'')+(p.reservado?'<span class="rs">'+tr('RESERVADO')+'</span>':'')+(esNuevo(p)?'<span class="rs nuevo-rs">🆕 '+tr('NUEVO')+'</span>':'')+'</span>'+
         (p.precio!=null?'<span class="pr">'+(hayBajada(p)?'<span class="pr-old">'+eur(p.precioAnterior)+'</span>':'')+eur(p.precio)+'</span>':'');
   }
   function render(list){
@@ -2580,6 +2595,8 @@
     $('fincaBtn').hidden = !hayFinca;
     $('rfFinca').hidden = !hayFinca;
     $('rfDivider2').hidden = !hayFinca;
+    var hayNuevo = all.some(esNuevo);
+    $('nuevoBtn').hidden = !hayNuevo;
   }
   function syncFilterButtons(){
     ['opVenta','opAlquiler'].forEach(function(id){ var b=$(id); if(b) b.classList.toggle('active', opActivos[b.dataset.op]); });
@@ -2587,12 +2604,13 @@
     ['rfVenta','rfAlquiler'].forEach(function(id){ var b=$(id); if(b) b.classList.toggle('active', opActivos[b.dataset.rfOp]); });
     ['rfVivienda','rfLocal'].forEach(function(id){ var b=$(id); if(b) b.classList.toggle('active', subtipoActivos[b.dataset.rfSub]); });
     [$('fincaBtn'),$('rfFinca')].forEach(function(b){ if(b){ b.classList.toggle('active', fincaRegiaFiltro); b.setAttribute('aria-pressed', fincaRegiaFiltro?'true':'false'); } });
+    var nb = $('nuevoBtn'); if(nb){ nb.classList.toggle('active', soloNuevoFiltro); nb.setAttribute('aria-pressed', soloNuevoFiltro?'true':'false'); }
   }
   function applyFilters(){
     updatePriceOptions();
     var z=$('fZona').value, pr=parseFloat($('fPrecio').value), h=parseInt($('fHab').value,10);
     render(all.filter(function(p){
-      return opActivos[p.operacion||'Venta'] && subtipoActivos[p.subtipo||'Vivienda'] && (!fincaRegiaFiltro||p.fincaRegia) && (!z||p.zona===z) && (isNaN(pr)||p.precio==null||p.precio<=pr) && (isNaN(h)||(p.habitaciones||0)>=h);
+      return opActivos[p.operacion||'Venta'] && subtipoActivos[p.subtipo||'Vivienda'] && (!fincaRegiaFiltro||p.fincaRegia) && (!soloNuevoFiltro||esNuevo(p)) && (!z||p.zona===z) && (isNaN(pr)||p.precio==null||p.precio<=pr) && (isNaN(h)||(p.habitaciones||0)>=h);
     }));
     syncFilterButtons();
     renderReels();
@@ -2778,6 +2796,14 @@
       applyFilters();
     });
   });
+  var nuevoBtnEl = $('nuevoBtn');
+  if(nuevoBtnEl){
+    nuevoBtnEl.addEventListener('click',function(){
+      playClickSound(700);
+      soloNuevoFiltro = !soloNuevoFiltro;
+      applyFilters();
+    });
+  }
   document.addEventListener('click',function(e){
     if(e.target.closest && e.target.closest('[data-close]')){ hideDetail(); return; }
     if(e.target.closest && e.target.closest('[data-fs-toggle]')){ setDetailFs(!detailFs); return; }
